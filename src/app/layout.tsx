@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { IntroLoader } from "@/components/intro-loader";
+import { BackToTop } from "@/components/back-to-top";
 import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="noise" aria-hidden="true" />
           <IntroLoader />
           {children}
+          <BackToTop />
         </ThemeProvider>
       </body>
     </html>

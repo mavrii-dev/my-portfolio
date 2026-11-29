@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { ProjectVisual } from "@/components/project-visual";
 import { Reveal } from "@/components/reveal";
+import { TiltCard } from "@/components/tilt-card";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -19,18 +20,27 @@ export function ProjectCard({
       delay={delay}
       y={28}
     >
-      <article
-        className={cn(
-          "group card-glow relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-line bg-card transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-ink/30",
-          featured && "lg:grid lg:grid-cols-[1.08fr_0.92fr]",
-        )}
-      >
-        <div
+      <TiltCard className="h-full">
+        <article
           className={cn(
-            "flex h-full flex-col",
-            featured ? "p-7 sm:p-10" : "p-6 sm:p-8",
+            "group card-glow relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-line bg-card transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-ink/30",
+            featured && "lg:grid lg:grid-cols-[1.08fr_0.92fr]",
           )}
         >
+          <span
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-out group-hover:scale-x-100"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-ink/[0.05] to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full"
+            aria-hidden="true"
+          />
+          <div
+            className={cn(
+              "flex h-full flex-col",
+              featured ? "p-7 sm:p-10" : "p-6 sm:p-8",
+            )}
+          >
           <div className="flex items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-3">
@@ -51,7 +61,7 @@ export function ProjectCard({
             {!featured ? (
               <ProjectVisual
                 id={project.visual}
-                className="hidden w-28 shrink-0 sm:block"
+                className="hidden w-28 shrink-0 transition-transform duration-700 group-hover:-rotate-3 group-hover:scale-105 sm:block"
               />
             ) : null}
           </div>
@@ -72,7 +82,7 @@ export function ProjectCard({
                 className="flex gap-2.5 text-[0.82rem] leading-relaxed text-muted"
               >
                 <span
-                  className="mt-[0.55em] size-1 shrink-0 rounded-full bg-accent"
+                  className="mt-[0.55em] size-1 shrink-0 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125"
                   aria-hidden="true"
                 />
                 {bullet}
@@ -131,7 +141,7 @@ export function ProjectCard({
             />
             <ProjectVisual
               id={project.visual}
-              className="relative w-[78%] max-w-[350px]"
+              className="relative w-[78%] max-w-[350px] transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-[1.04]"
             />
             <span className="label absolute bottom-6 right-6 text-muted">
               fig. {project.index}
@@ -139,6 +149,7 @@ export function ProjectCard({
           </div>
         ) : null}
       </article>
+      </TiltCard>
     </Reveal>
   );
 }

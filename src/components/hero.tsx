@@ -1,11 +1,19 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { MascotStage } from "@/components/mascot";
 import { SocialLinks } from "@/components/social-links";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+const name = "Mavrii";
 
 const container: Variants = {
   hidden: {},
@@ -25,11 +33,41 @@ const item: Variants = {
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
+  const mascotY = useTransform(scrollYProgress, [0, 1], [0, -54]);
+
+  function handleSpotlight(event: React.PointerEvent<HTMLElement>) {
+    if (reduce || event.pointerType !== "mouse" || !spotRef.current) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    spotRef.current.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    spotRef.current.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  }
 
   return (
-    <section id="top" className="relative overflow-hidden pt-[68px]">
+    <section
+      ref={sectionRef}
+      id="top"
+      onPointerMove={handleSpotlight}
+      className="relative overflow-hidden pt-[68px]"
+    >
       <div
         className="grid-lines mask-fade-b pointer-events-none absolute inset-0 opacity-70"
+        aria-hidden="true"
+      />
+      <div ref={spotRef} className="hero-spotlight" aria-hidden="true" />
+      <div
+        className="aurora aurora-1 left-[-12%] top-[8%] size-72 opacity-70 sm:size-96"
+        aria-hidden="true"
+      />
+      <div
+        className="aurora aurora-2 bottom-[6%] right-[-8%] size-64 opacity-60 sm:size-80"
         aria-hidden="true"
       />
       <div className="container-x relative flex min-h-[calc(100svh-68px)] flex-col justify-center py-14 lg:py-20">
@@ -37,6 +75,7 @@ export function Hero() {
           variants={container}
           initial={reduce ? false : "hidden"}
           animate="show"
+          style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
           className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8"
         >
           <div className="lg:col-span-7">
@@ -61,10 +100,36 @@ export function Hero() {
                 Hey, I&apos;m
               </span>
               <span className="display-serif relative mt-1 block text-[clamp(4.2rem,13vw,9.6rem)] italic leading-[0.82] tracking-[-0.045em]">
-                Mavrii<span className="not-italic text-accent">.</span>
+                <span className="inline-block">
+                  {name.split("").map((letter, index) => (
+                    <motion.span
+                      key={`${letter}-${index}`}
+                      className="inline-block will-change-transform"
+                      initial={
+                        reduce ? false : { y: "0.6em", opacity: 0, rotate: 6 }
+                      }
+                      animate={{ y: 0, opacity: 1, rotate: 0 }}
+                      transition={{
+                        delay: 0.38 + index * 0.055,
+                        duration: 0.9,
+                        ease,
+                      }}
+                    >
+                      {letter}
+                    </motion.span>
+                  ))}
+                  <motion.span
+                    className="inline-block not-italic text-accent"
+                    initial={reduce ? false : { scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.78, duration: 0.5, ease }}
+                  >
+                    .
+                  </motion.span>
+                </span>
                 <svg
                   viewBox="0 0 24 24"
-                  className="absolute -right-2 top-2 size-6 text-accent sm:right-2 sm:top-4 sm:size-8"
+                  className="sparkle absolute -right-2 top-2 size-6 text-accent sm:right-2 sm:top-4 sm:size-8"
                   fill="currentColor"
                   aria-hidden="true"
                 >
@@ -120,7 +185,9 @@ export function Hero() {
           </div>
 
           <motion.div variants={item} className="lg:col-span-5">
-            <MascotStage />
+            <motion.div style={reduce ? undefined : { y: mascotY }}>
+              <MascotStage />
+            </motion.div>
           </motion.div>
         </motion.div>
 
