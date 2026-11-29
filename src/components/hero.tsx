@@ -70,7 +70,7 @@ export function Hero() {
         className="aurora aurora-2 bottom-[6%] right-[-8%] size-64 opacity-60 sm:size-80"
         aria-hidden="true"
       />
-      <div className="container-x relative flex min-h-[calc(100svh-68px)] flex-col justify-center py-14 lg:py-20">
+      <div className="container-x relative z-10 flex min-h-[calc(100svh-68px)] flex-col justify-center py-14 lg:py-20">
         <motion.div
           variants={container}
           initial={reduce ? false : "hidden"}

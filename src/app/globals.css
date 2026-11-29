@@ -210,6 +210,55 @@ body {
   mix-blend-mode: screen;
 }
 
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 11%, transparent),
+    transparent 64%
+  );
+}
+
+.aurora {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(64px);
+  will-change: transform;
+}
+
+.aurora-1 {
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--accent) 32%, transparent),
+    transparent 66%
+  );
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+.aurora-2 {
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--ink) 13%, transparent),
+    transparent 68%
+  );
+  animation: aurora-drift 24s ease-in-out infinite reverse;
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+  }
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
