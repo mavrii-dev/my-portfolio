@@ -9,24 +9,8 @@ import {
   useVelocity,
 } from "motion/react";
 import { cn } from "@/lib/utils";
-
-const items = [
-  "Learn by building",
-  "Break things",
-  "Read the source",
-  "Ship small",
-  "Stay curious",
-  "Ask why",
-];
-
-const secondary = [
-  "Take it apart",
-  "Write it down",
-  "Read the docs",
-  "Iterate",
-  "Stay humble",
-  "Build the thing",
-];
+import { translations } from "@/lib/i18n";
+import { useLocale } from "@/lib/locale";
 
 function Row({
   phrases,
@@ -65,6 +49,11 @@ function Row({
 }
 
 export function Marquee() {
+  const { locale } = useLocale();
+  const T = translations[locale];
+  const items = T.marquee.items;
+  const secondary = T.marquee.secondary;
+
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
@@ -80,7 +69,7 @@ export function Marquee() {
   return (
     <div
       className="marquee overflow-hidden border-y border-line bg-card/40 py-3"
-      aria-label="Learn by building, break things, read the source, ship small, stay curious, ask why"
+      aria-label={T.marquee.label}
     >
       <motion.div
         style={reduce ? undefined : { skewX }}

@@ -6,12 +6,17 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { SocialLinks } from "@/components/social-links";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageToggle } from "@/components/language-toggle";
+import { translations } from "@/lib/i18n";
+import { useLocale } from "@/lib/locale";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const sectionIds = site.nav.map((item) => item.id);
 
 export function SiteHeader() {
+  const { locale } = useLocale();
+  const T = translations[locale];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -97,7 +102,7 @@ export function SiteHeader() {
                         : "text-muted hover:text-ink",
                     )}
                   >
-                    {item.label}
+                    {T.nav[item.id]}
                     <span
                       aria-hidden="true"
                       className={cn(
@@ -113,11 +118,12 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
+            <LanguageToggle />
             <a
               href="#contact"
               className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-transform hover:-translate-y-0.5 sm:inline-flex"
             >
-              Say hello
+              {T.hero.sayHello}
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <button
@@ -155,6 +161,8 @@ export function SiteHeader() {
             <div className="relative flex min-h-svh flex-col">
               <div className="container-x flex h-[68px] items-center justify-between">
                 <Logo />
+                <ThemeToggle />
+                <LanguageToggle />
                 <button
                   ref={closeButtonRef}
                   type="button"
@@ -195,7 +203,7 @@ export function SiteHeader() {
                             0{index + 1}
                           </span>
                           <span className="text-[clamp(2.1rem,9vw,3.4rem)] font-medium leading-none tracking-[-0.045em]">
-                            {item.label}
+                            {T.nav[item.id]}
                           </span>
                         </span>
                         <ArrowUpRight
@@ -214,9 +222,7 @@ export function SiteHeader() {
                   className="mt-10 flex flex-col gap-5"
                 >
                   <SocialLinks showLabels />
-                  <p className="label text-muted">
-                    Open to collabs, internships & interesting problems
-                  </p>
+                  <p className="label text-muted">{T.about.cta}</p>
                 </motion.div>
               </nav>
             </div>

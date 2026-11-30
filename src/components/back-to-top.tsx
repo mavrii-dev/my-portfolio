@@ -2,9 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { translations } from "@/lib/i18n";
+import { useLocale } from "@/lib/locale";
 import { ArrowUp } from "lucide-react";
 
 export function BackToTop() {
+  const { locale } = useLocale();
+  const T = translations[locale];
   const [visible, setVisible] = useState(false);
   const reduce = useReducedMotion();
 
@@ -20,7 +24,7 @@ export function BackToTop() {
       {visible ? (
         <motion.a
           href="#top"
-          aria-label="Back to top"
+          aria-label={T.backToTop.label}
           initial={reduce ? false : { opacity: 0, y: 12, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduce ? undefined : { opacity: 0, y: 12, scale: 0.9 }}

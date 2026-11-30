@@ -1,40 +1,14 @@
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { translations, type Locale } from "@/lib/i18n";
 
-const groups = [
-  {
-    label: "Core",
-    items: ["Python", "TypeScript / JavaScript", "C++"],
-  },
-  {
-    label: "AI / ML",
-    items: [
-      "PyTorch",
-      "NumPy",
-      "LangChain",
-      "LangGraph",
-      "Hugging Face",
-      "OpenCV",
-    ],
-  },
-  {
-    label: "Build",
-    items: [
-      "Flask",
-      "Streamlit",
-      "PyQt5 / PyQt6",
-      "Remotion",
-      "SQLite",
-      "FFmpeg",
-    ],
-  },
-  {
-    label: "Workflow",
-    items: ["Git", "Linux", "uv", "Groq / Cohere APIs"],
-  },
-];
+type StackProps = {
+  locale: Locale;
+};
 
-export function Stack() {
+export function Stack({ locale }: StackProps) {
+  const T = translations[locale];
+
   return (
     <section
       id="stack"
@@ -43,24 +17,20 @@ export function Stack() {
       <div className="container-x">
         <SectionHeading
           index="04"
-          label="Stack"
+          label={T.stack.label}
           title={
             <>
-              Tools I <span className="display-serif italic">actually</span>{" "}
-              reach for.
+              {T.stack.titleBefore} <span className="display-serif italic">{T.stack.titleEmphasis}</span>{T.stack.titleAfter}
             </>
           }
-          intro="No percentage bars. I'm still learning most of this, and the list changes as projects demand it."
+          intro={T.stack.intro}
         />
 
         <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {groups.map((group, groupIndex) => (
+          {T.stack.groups.map((group, groupIndex) => (
             <Reveal key={group.label} delay={groupIndex * 0.05}>
               <div className="flex items-center gap-2 border-b border-line pb-3">
-                <span
-                  className="size-1.5 rounded-full bg-accent"
-                  aria-hidden="true"
-                />
+                <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                 <h3 className="label">{group.label}</h3>
               </div>
               <ul className="mt-4 space-y-2.5">
@@ -84,10 +54,10 @@ export function Stack() {
 
         <Reveal className="mt-12 flex flex-col gap-3 rounded-2xl border border-line bg-paper p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
-            <span className="label mr-3 text-accent">Going deeper</span>
-            agent architectures, fine-tuning, and evaluation.
+            <span className="label mr-3 text-accent">{T.stack.goingDeeper}</span>
+            {T.stack.goingDeeperDesc}
           </p>
-          <span className="label text-muted">The list is not a skill bar</span>
+          <span className="label text-muted">{T.stack.notSkillBar}</span>
         </Reveal>
       </div>
     </section>

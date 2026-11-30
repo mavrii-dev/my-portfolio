@@ -1,3 +1,5 @@
+"use client";
+
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
@@ -10,6 +12,7 @@ import { Stack } from "@/components/stack";
 import { Work } from "@/components/work";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
+import { useLocale } from "@/lib/locale";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -30,6 +33,8 @@ const jsonLd = {
 };
 
 export default function Home() {
+  const { locale } = useLocale();
+
   return (
     <>
       <script
@@ -41,13 +46,13 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Marquee />
-        <Work />
-        <Lab />
-        <About />
-        <Stack />
-        <Contact />
+        <Work locale={locale} />
+        <Lab locale={locale} />
+        <About locale={locale} />
+        <Stack locale={locale} />
+        <Contact locale={locale} />
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

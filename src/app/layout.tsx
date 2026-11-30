@@ -4,6 +4,7 @@ import "./globals.css";
 import { IntroLoader } from "@/components/intro-loader";
 import { BackToTop } from "@/components/back-to-top";
 import { ThemeProvider } from "@/components/theme-provider";
+import { LanguageProvider } from "@/components/language-provider";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -107,7 +108,7 @@ export const viewport: Viewport = {
 
 const introScript = `try{if(sessionStorage.getItem("mavrii-intro")==="1"){document.documentElement.classList.add("intro-seen")}else{sessionStorage.setItem("mavrii-intro","1")}}catch(e){}`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
@@ -119,16 +120,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-svh bg-paper text-ink antialiased">
         <ThemeProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-paper"
-          >
-            Skip to content
-          </a>
-          <div className="noise" aria-hidden="true" />
-          <IntroLoader />
-          {children}
-          <BackToTop />
+          <LanguageProvider>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-paper"
+            >
+              Skip to content
+            </a>
+            <div className="noise" aria-hidden="true" />
+            <IntroLoader />
+            {children}
+            <BackToTop />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

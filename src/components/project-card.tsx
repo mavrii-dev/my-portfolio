@@ -2,6 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import { ProjectVisual } from "@/components/project-visual";
 import { Reveal } from "@/components/reveal";
 import { TiltCard } from "@/components/tilt-card";
+import { translations, type ProjectId } from "@/lib/i18n";
+import { useLocale } from "@/lib/locale";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +14,9 @@ export function ProjectCard({
   project: Project;
   delay?: number;
 }) {
+  const { locale } = useLocale();
+  const T = translations[locale];
+  const projectT = T.projects[project.id as ProjectId];
   const featured = Boolean(project.featured);
 
   return (
@@ -46,7 +51,7 @@ export function ProjectCard({
               <div className="flex flex-wrap items-center gap-3">
                 <span className="label text-muted">{project.index}</span>
                 <span className="h-px w-5 bg-line" aria-hidden="true" />
-                <span className="label text-accent">{project.status}</span>
+                <span className="label text-accent">{projectT?.status ?? project.status}</span>
               </div>
               <h3
                 className={cn(
@@ -109,7 +114,7 @@ export function ProjectCard({
                 rel="noreferrer noopener"
                 className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-ink"
               >
-                View repository
+                {T.projectCard.viewRepository}
                 <ArrowUpRight
                   className="size-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-accent"
                   aria-hidden="true"
@@ -122,11 +127,11 @@ export function ProjectCard({
                   rel="noreferrer noopener"
                   className="text-sm text-muted transition-colors hover:text-ink"
                 >
-                  Live demo
+                  {T.projectCard.liveDemo}
                 </a>
               ) : (
                 <span className="label hidden text-muted sm:block">
-                  Open source
+                  {T.projectCard.openSource}
                 </span>
               )}
             </div>
@@ -144,7 +149,7 @@ export function ProjectCard({
               className="relative w-[78%] max-w-[350px] transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-[1.04]"
             />
             <span className="label absolute bottom-6 right-6 text-muted">
-              fig. {project.index}
+              {T.projectCard.fig(project.index)}
             </span>
           </div>
         ) : null}

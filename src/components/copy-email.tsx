@@ -2,8 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { translations } from "@/lib/i18n";
+import { useLocale } from "@/lib/locale";
 
 export function CopyEmail({ email }: { email: string }) {
+  const { locale } = useLocale();
+  const T = translations[locale];
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | null>(null);
 
@@ -36,7 +40,7 @@ export function CopyEmail({ email }: { email: string }) {
       ) : (
         <Copy className="size-4" aria-hidden="true" />
       )}
-      {copied ? "Copied" : "Copy email"}
+      {copied ? T.copyEmail.copied : T.copyEmail.copy}
     </button>
   );
 }
