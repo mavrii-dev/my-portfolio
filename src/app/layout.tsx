@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { IntroLoader } from "@/components/intro-loader";
+import { AskMavrii } from "@/components/ask-mavrii";
 import { BackToTop } from "@/components/back-to-top";
 import { LanguageProvider } from "@/components/language-provider";
 import { SkipLink } from "@/components/skip-link";
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <IntroLoader />
             {children}
             <BackToTop />
+            <AskMavrii />
           </ThemeProvider>
         </LanguageProvider>
       </body>
