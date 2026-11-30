@@ -1,18 +1,31 @@
+"use client";
+
 import { Mail } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 import { GitHubIcon, HuggingFaceIcon } from "@/components/icons";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const socials = [
-  { label: "GitHub", href: site.github, icon: GitHubIcon, external: true },
   {
-    label: "Hugging Face",
+    key: "github",
+    href: site.github,
+    icon: GitHubIcon,
+    external: true,
+  },
+  {
+    key: "huggingface",
     href: site.huggingface,
     icon: HuggingFaceIcon,
     external: true,
   },
-  { label: "Email", href: `mailto:${site.email}`, icon: Mail, external: false },
-];
+  {
+    key: "email",
+    href: `mailto:${site.email}`,
+    icon: Mail,
+    external: false,
+  },
+] as const;
 
 export function SocialLinks({
   className,
@@ -23,16 +36,18 @@ export function SocialLinks({
   itemClassName?: string;
   showLabels?: boolean;
 }) {
+  const { t } = useLanguage();
+
   return (
     <ul className={cn("flex flex-wrap items-center gap-2", className)}>
-      {socials.map(({ label, href, icon: Icon, external }) => (
-        <li key={label}>
+      {socials.map(({ key, href, icon: Icon, external }) => (
+        <li key={key}>
           <a
             href={href}
             {...(external
               ? { target: "_blank", rel: "noreferrer noopener" }
               : {})}
-            aria-label={label}
+            aria-label={t.site.social[key]}
             className={cn(
               "inline-flex items-center gap-2 rounded-full border border-line text-muted transition-colors hover:border-ink/40 hover:bg-card hover:text-ink",
               showLabels
@@ -42,7 +57,7 @@ export function SocialLinks({
             )}
           >
             <Icon className="size-4" aria-hidden="true" />
-            {showLabels ? <span>{label}</span> : null}
+            {showLabels ? <span>{t.site.social[key]}</span> : null}
           </a>
         </li>
       ))}

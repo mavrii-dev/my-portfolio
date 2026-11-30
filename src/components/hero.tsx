@@ -9,6 +9,7 @@ import {
   type Variants,
 } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 import { MascotStage } from "@/components/mascot";
 import { SocialLinks } from "@/components/social-links";
 
@@ -32,6 +33,7 @@ const item: Variants = {
 };
 
 export function Hero() {
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
@@ -85,19 +87,17 @@ export function Hero() {
                 className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card/70 px-3.5 py-2 transition-colors hover:border-ink/30"
               >
                 <span className="pulse-dot size-1.5 rounded-full bg-accent text-accent" />
-                <span className="label text-muted">
-                  Open to collaborations &amp; internships
-                </span>
+                <span className="label text-muted">{t.hero.badge}</span>
               </a>
             </motion.div>
 
             <motion.p variants={item} className="label mt-8 text-muted">
-              AI / ML · building in public
+              {t.hero.eyebrow}
             </motion.p>
 
             <motion.h1 variants={item} className="relative mt-4">
               <span className="block text-[clamp(1.55rem,3.2vw,2.35rem)] font-medium tracking-[-0.035em] text-muted">
-                Hey, I&apos;m
+                {t.hero.greeting}
               </span>
               <span className="display-serif relative mt-1 block text-[clamp(4.2rem,13vw,9.6rem)] italic leading-[0.82] tracking-[-0.045em]">
                 <span className="inline-block">
@@ -142,8 +142,7 @@ export function Hero() {
               variants={item}
               className="mt-8 max-w-xl text-pretty text-[clamp(1.05rem,1.65vw,1.28rem)] leading-[1.55] text-ink/85"
             >
-              I explore AI, build software, and experiment with ideas that might
-              become something bigger.
+              {t.hero.lede}
             </motion.p>
 
             <motion.div
@@ -151,8 +150,7 @@ export function Hero() {
               className="mt-5 border-l-2 border-accent pl-4"
             >
               <p className="max-w-lg text-pretty text-sm leading-relaxed text-muted">
-                Currently exploring machine learning, LLMs, and autonomous AI
-                systems — one project at a time.
+                {t.hero.now}
               </p>
             </motion.div>
 
@@ -164,7 +162,7 @@ export function Hero() {
                 href="#work"
                 className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform duration-300 hover:-translate-y-0.5"
               >
-                Explore the work
+                {t.hero.ctaWork}
                 <ArrowDown
                   className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
                   aria-hidden="true"
@@ -174,7 +172,7 @@ export function Hero() {
                 href="#contact"
                 className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-card"
               >
-                Say hello
+                {t.hero.ctaContact}
                 <ArrowUpRight
                   className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -201,7 +199,7 @@ export function Hero() {
             href="#work"
             className="group inline-flex items-center gap-3 text-muted transition-colors hover:text-ink"
           >
-            <span className="label">Scroll to explore</span>
+            <span className="label">{t.hero.scroll}</span>
             <span
               className="relative block h-6 w-px overflow-hidden bg-line"
               aria-hidden="true"
@@ -210,7 +208,7 @@ export function Hero() {
             </span>
           </a>
           <span className="label hidden text-muted sm:block">
-            Portfolio / 2026
+            {t.hero.portfolio}
           </span>
         </motion.div>
       </div>

@@ -11,19 +11,12 @@ import {
   useTransform,
 } from "motion/react";
 import mascot from "@/assets/mascot.webp";
+import { useLanguage } from "@/components/language-provider";
 import { LogoMark } from "@/components/logo";
-import { mascotAlt } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const phrases = [
-  "building agents",
-  "breaking things",
-  "reading the source",
-  "shipping small",
-  "still learning",
-];
-
 export function MascotStage() {
+  const { t } = useLanguage();
   const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const rawX = useMotionValue(0);
@@ -34,6 +27,7 @@ export function MascotStage() {
   const translateY = useTransform(y, [-0.5, 0.5], [-8, 8]);
   const rotate = useTransform(x, [-0.5, 0.5], [-2.2, 2.2]);
   const [phrase, setPhrase] = useState(0);
+  const phrases = t.mascot.phrases;
 
   useEffect(() => {
     if (reduce) return;
@@ -42,7 +36,7 @@ export function MascotStage() {
       3400,
     );
     return () => window.clearInterval(timer);
-  }, [reduce]);
+  }, [reduce, phrases.length]);
 
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
     if (reduce || !stageRef.current) return;
@@ -82,7 +76,7 @@ export function MascotStage() {
           aria-hidden="true"
         >
           <span className="pulse-dot size-1.5 rounded-full bg-accent text-accent" />
-          <span className="label text-muted">status — building</span>
+          <span className="label text-muted">{t.mascot.status}</span>
         </div>
 
         <div
@@ -118,7 +112,7 @@ export function MascotStage() {
           <div className="float-soft w-[86%] translate-y-[4%]">
             <Image
               src={mascot}
-              alt={mascotAlt}
+              alt={t.site.mascotAlt}
               priority
               sizes="(max-width: 1024px) 80vw, 460px"
               className="h-auto w-full drop-shadow-[0_20px_35px_rgba(0,0,0,0.14)]"
@@ -127,8 +121,8 @@ export function MascotStage() {
         </motion.div>
 
         <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 border-t border-line bg-paper/90 px-4 py-3 backdrop-blur-sm">
-          <span className="label text-muted">fig. 01 — the mascot</span>
-          <span className="label text-muted">mavrii / 001</span>
+          <span className="label text-muted">{t.mascot.fig}</span>
+          <span className="label text-muted">{t.mascot.id}</span>
         </div>
       </div>
 
@@ -147,9 +141,7 @@ export function MascotStage() {
             />
           </defs>
           <text className="fill-muted text-[7.5px] uppercase tracking-[0.24em]">
-            <textPath href="#badge-circle">
-              learn by building · break things ·
-            </textPath>
+            <textPath href="#badge-circle">{t.mascot.circleText}</textPath>
           </text>
         </svg>
         <LogoMark className="size-8" />
@@ -161,12 +153,14 @@ export function MascotStage() {
 export function MascotPortrait({
   className,
   priority = false,
-  label = "status — learning",
+  label,
 }: {
   className?: string;
   priority?: boolean;
   label?: string;
 }) {
+  const { t } = useLanguage();
+
   return (
     <div
       className={cn(
@@ -187,13 +181,13 @@ export function MascotPortrait({
       </span>
       <Image
         src={mascot}
-        alt={mascotAlt}
+        alt={t.site.mascotAlt}
         priority={priority}
         sizes="(max-width: 1024px) 70vw, 340px"
         className="absolute inset-x-0 bottom-0 w-full"
       />
       <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between border-t border-line bg-paper/90 px-3 py-2 backdrop-blur-sm">
-        <span className="label text-muted">{label}</span>
+        <span className="label text-muted">{label ?? t.mascot.portraitLabel}</span>
         <span className="label text-muted">001</span>
       </div>
     </div>

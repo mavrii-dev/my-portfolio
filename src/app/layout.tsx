@@ -3,7 +3,10 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { IntroLoader } from "@/components/intro-loader";
 import { BackToTop } from "@/components/back-to-top";
+import { LanguageProvider } from "@/components/language-provider";
+import { SkipLink } from "@/components/skip-link";
 import { ThemeProvider } from "@/components/theme-provider";
+import { en } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -27,9 +30,8 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const title = "Mavrii — AI/ML builder & experimenter";
-const ogDescription =
-  "Exploring machine learning, LLMs, and autonomous AI systems — one project at a time.";
+const title = en.meta.title;
+const ogDescription = en.meta.ogDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
     default: title,
     template: "%s — Mavrii",
   },
-  description: site.description,
+  description: en.site.description,
   applicationName: "Mavrii",
   authors: [{ name: "Mavrii", url: site.github }],
   creator: "Mavrii",
@@ -118,18 +120,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body className="min-h-svh bg-paper text-ink antialiased">
-        <ThemeProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-paper"
-          >
-            Skip to content
-          </a>
-          <div className="noise" aria-hidden="true" />
-          <IntroLoader />
-          {children}
-          <BackToTop />
-        </ThemeProvider>
+        <LanguageProvider>
+          <ThemeProvider>
+            <SkipLink />
+            <div className="noise" aria-hidden="true" />
+            <IntroLoader />
+            {children}
+            <BackToTop />
+          </ThemeProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -8,25 +8,8 @@ import {
   useTransform,
   useVelocity,
 } from "motion/react";
+import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
-
-const items = [
-  "Learn by building",
-  "Break things",
-  "Read the source",
-  "Ship small",
-  "Stay curious",
-  "Ask why",
-];
-
-const secondary = [
-  "Take it apart",
-  "Write it down",
-  "Read the docs",
-  "Iterate",
-  "Stay humble",
-  "Build the thing",
-];
 
 function Row({
   phrases,
@@ -65,6 +48,7 @@ function Row({
 }
 
 export function Marquee() {
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
@@ -80,14 +64,14 @@ export function Marquee() {
   return (
     <div
       className="marquee overflow-hidden border-y border-line bg-card/40 py-3"
-      aria-label="Learn by building, break things, read the source, ship small, stay curious, ask why"
+      aria-label={t.marquee.ariaLabel}
     >
       <motion.div
         style={reduce ? undefined : { skewX }}
         className="space-y-2 will-change-transform"
       >
-        <Row phrases={items} />
-        <Row phrases={secondary} reverse outline />
+        <Row phrases={t.marquee.items} />
+        <Row phrases={t.marquee.secondary} reverse outline />
       </motion.div>
     </div>
   );

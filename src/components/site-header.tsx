@@ -3,15 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { LanguageToggle } from "@/components/language-toggle";
+import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/logo";
 import { SocialLinks } from "@/components/social-links";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const sectionIds = site.nav.map((item) => item.id);
+const sectionIds = site.navIds;
 
 export function SiteHeader() {
+  const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -86,23 +89,23 @@ export function SiteHeader() {
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-7">
-              {site.nav.map((item) => (
-                <li key={item.id}>
+              {sectionIds.map((id) => (
+                <li key={id}>
                   <a
-                    href={`#${item.id}`}
+                    href={`#${id}`}
                     className={cn(
                       "relative py-2 text-[0.82rem] font-medium transition-colors",
-                      active === item.id
+                      active === id
                         ? "text-ink"
                         : "text-muted hover:text-ink",
                     )}
                   >
-                    {item.label}
+                    {t.site.nav[id]}
                     <span
                       aria-hidden="true"
                       className={cn(
                         "absolute -bottom-0.5 left-0 h-px bg-accent transition-all duration-300",
-                        active === item.id ? "w-full" : "w-0",
+                        active === id ? "w-full" : "w-0",
                       )}
                     />
                   </a>
@@ -113,11 +116,12 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
+            <LanguageToggle />
             <a
               href="#contact"
               className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.8rem] font-medium text-paper transition-transform hover:-translate-y-0.5 sm:inline-flex"
             >
-              Say hello
+              {t.hero.ctaContact}
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <button
@@ -174,9 +178,9 @@ export function SiteHeader() {
                 className="container-x flex flex-1 flex-col justify-center py-10"
               >
                 <ul className="space-y-1">
-                  {site.nav.map((item, index) => (
+                  {sectionIds.map((id, index) => (
                     <motion.li
-                      key={item.id}
+                      key={id}
                       initial={{ opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
@@ -186,7 +190,7 @@ export function SiteHeader() {
                       }}
                     >
                       <a
-                        href={`#${item.id}`}
+                        href={`#${id}`}
                         onClick={() => setOpen(false)}
                         className="group flex items-baseline justify-between border-b border-line py-3"
                       >
@@ -195,7 +199,7 @@ export function SiteHeader() {
                             0{index + 1}
                           </span>
                           <span className="text-[clamp(2.1rem,9vw,3.4rem)] font-medium leading-none tracking-[-0.045em]">
-                            {item.label}
+                            {t.site.nav[id]}
                           </span>
                         </span>
                         <ArrowUpRight
@@ -214,9 +218,7 @@ export function SiteHeader() {
                   className="mt-10 flex flex-col gap-5"
                 >
                   <SocialLinks showLabels />
-                  <p className="label text-muted">
-                    Open to collabs, internships & interesting problems
-                  </p>
+                  <p className="label text-muted">{t.site.menuNote}</p>
                 </motion.div>
               </nav>
             </div>

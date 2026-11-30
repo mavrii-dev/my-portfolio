@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 import { LogoMark } from "@/components/logo";
 
 export default function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <main className="relative grid min-h-svh place-items-center overflow-hidden px-6">
       <div
@@ -13,10 +18,10 @@ export default function NotFound() {
         <LogoMark className="mx-auto size-16" />
         <p className="label mt-8 text-accent">404</p>
         <h1 className="mt-3 text-balance text-4xl font-medium tracking-[-0.045em]">
-          This page doesn&apos;t exist. Yet.
+          {t.notFound.title}
         </h1>
         <p className="mt-4 text-pretty leading-relaxed text-muted">
-          Maybe it&apos;s still an experiment. The good stuff is back home.
+          {t.notFound.body}
         </p>
         <Link
           href="/"
@@ -26,7 +31,7 @@ export default function NotFound() {
             className="size-4 transition-transform group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
-          Back to the portfolio
+          {t.notFound.back}
         </Link>
       </div>
     </main>

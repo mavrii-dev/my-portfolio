@@ -8,6 +8,7 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { Stack } from "@/components/stack";
 import { Work } from "@/components/work";
+import { en } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 
@@ -17,7 +18,7 @@ const jsonLd = {
   name: "Mavrii",
   url: siteUrl,
   image: `${siteUrl}/og.png`,
-  jobTitle: "AI/ML enthusiast & builder",
+  jobTitle: en.site.role,
   email: `mailto:${site.email}`,
   sameAs: [site.github, site.huggingface],
   knowsAbout: [

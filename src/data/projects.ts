@@ -122,6 +122,7 @@ export const projects: Project[] = [
 ];
 
 export type Experiment = {
+  id: string;
   index: string;
   name: string;
   description: string;
@@ -133,6 +134,7 @@ export type Experiment = {
 
 export const experiments: Experiment[] = [
   {
+    id: "recreating-neural-networks",
     index: "01",
     name: "Recreating Neural Networks",
     description:
@@ -142,6 +144,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/mavrii-dev/Recreating-Neural-Networks",
   },
   {
+    id: "llm-finetune",
     index: "02",
     name: "LLM Fine-tuning",
     description:
@@ -151,6 +154,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/mavrii-dev/LLM-Finetune",
   },
   {
+    id: "groq-coding-agent",
     index: "03",
     name: "groq-coding-agent",
     description:
@@ -160,6 +164,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/mavrii-dev/groq-coding-agent",
   },
   {
+    id: "munaf-studios",
     index: "04",
     name: "Munaf Studios",
     description:
@@ -169,6 +174,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/mavrii-dev/Munaf_Studios",
   },
   {
+    id: "moodline",
     index: "05",
     name: "Moodline",
     description:
@@ -178,6 +184,7 @@ export const experiments: Experiment[] = [
     repo: "https://github.com/mavrii-dev/Moodline",
   },
   {
+    id: "job-hunter-agent",
     index: "06",
     name: "Job-Hunter-Agent",
     description:

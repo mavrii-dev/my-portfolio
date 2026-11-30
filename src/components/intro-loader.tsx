@@ -1,6 +1,11 @@
+"use client";
+
 import { LogoMark } from "@/components/logo";
+import { useLanguage } from "@/components/language-provider";
 
 export function IntroLoader() {
+  const { t } = useLanguage();
+
   return (
     <div className="intro-loader" aria-hidden="true">
       <div className="flex w-[min(78vw,320px)] flex-col items-center">
@@ -11,7 +16,7 @@ export function IntroLoader() {
         <div className="mt-6 h-px w-full overflow-hidden bg-line">
           <div className="intro-bar h-px w-full bg-accent" />
         </div>
-        <p className="label mt-4 text-muted">loading the good stuff</p>
+        <p className="label mt-4 text-muted">{t.intro.loading}</p>
       </div>
     </div>
   );
