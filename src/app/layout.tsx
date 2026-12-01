@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { en } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -131,6 +132,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AskMavrii />
           </ThemeProvider>
         </LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );
