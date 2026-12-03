@@ -9,6 +9,7 @@ export type Project = {
   bullets: string[];
   tech: string[];
   status: string;
+  evidence: string;
   repo: string;
   demo?: string;
   visual: VisualId;
@@ -20,16 +21,17 @@ export const projects: Project[] = [
     id: "aura",
     index: "01",
     name: "AURA",
-    tagline: "A desktop assistant that actually does things.",
+    tagline: "A LangGraph agent in a desktop chat window.",
     description:
-      "A desktop AI assistant with a LangGraph agent underneath. It searches the web, reads your documents, manages tasks and reminders, remembers context, and can act on your computer — all from one chat window.",
+      "A desktop AI assistant with a LangGraph agent underneath. It searches the web, reads local documents, manages tasks and reminders, keeps context in SQLite, and generates images. One chat window, 15 tools.",
     bullets: [
       "15 LangChain tools behind a single agent loop",
-      "Local memory, chat history and document search with SQLite + fastembed",
-      "Streaming UI, vision attachments, image generation and a GNOME hotkey",
+      "SQLite chat history and local document search with fastembed",
+      "Streaming PyQt5 interface, vision attachments and a GNOME hotkey",
     ],
     tech: ["Python", "LangGraph", "LangChain", "Groq", "PyQt5", "SQLite"],
     status: "Active",
+    evidence: "15 tools · SQLite memory · PyQt5 interface",
     repo: "https://github.com/mavrii-dev/AURA",
     visual: "aura",
     featured: true,
@@ -38,16 +40,17 @@ export const projects: Project[] = [
     id: "orbit",
     index: "02",
     name: "Orbit",
-    tagline: "A daily digest for developers who read too much.",
+    tagline: "One daily digest from five developer sources.",
     description:
-      "Pulls activity from GitHub, Hugging Face, Reddit, Dev.to and GitHub Trending, then turns it into one readable digest and delivers it where you want.",
+      "Collects activity from GitHub, Hugging Face, Reddit, Dev.to and GitHub Trending, then turns it into one readable digest and sends it to email, Slack or Discord.",
     bullets: [
       "Plugin architecture with parallel fetching and rate-limit handling",
-      "Multi-LLM summaries via LiteLLM: Groq, OpenAI, Anthropic or Ollama",
+      "Multi-model summaries through LiteLLM: Groq, OpenAI, Anthropic or Ollama",
       "Email, Slack and Discord delivery with preview and digest history",
     ],
     tech: ["Python", "PyQt6", "LiteLLM", "Groq", "PyGithub"],
     status: "Active · v0.2",
+    evidence: "5 sources · 3 delivery channels",
     repo: "https://github.com/mavrii-dev/Orbit",
     visual: "orbit",
   },
@@ -55,7 +58,7 @@ export const projects: Project[] = [
     id: "reelforge",
     index: "03",
     name: "ReelForge",
-    tagline: "Script in. Vertical explainer reel out.",
+    tagline: "A script in, a captioned vertical video out.",
     description:
       "A local-first pipeline that turns a script or topic into a finished vertical reel: research, script approval, narration, word-timed captions, animated scenes and a final render. It stops before publishing.",
     bullets: [
@@ -65,6 +68,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "TypeScript", "Remotion", "FFmpeg", "Whisper", "PyTorch"],
     status: "In development",
+    evidence: "5-stage pipeline · Remotion + FFmpeg",
     repo: "https://github.com/mavrii-dev/reelforge",
     visual: "reelforge",
   },
@@ -72,7 +76,7 @@ export const projects: Project[] = [
     id: "text-to-sql",
     index: "04",
     name: "Data Agent",
-    tagline: "Plain English in. A safe SQL query out.",
+    tagline: "Ask a SQLite database in plain English.",
     description:
       "Ask a question in plain English. A LangGraph agent inspects the SQLite schema, writes a read-only query, runs it, and explains the answer in a sentence.",
     bullets: [
@@ -82,6 +86,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "LangGraph", "LangChain", "Groq", "SQLite"],
     status: "Demo",
+    evidence: "20-question eval · 2 read-only guards",
     repo: "https://github.com/mavrii-dev/text-to-sql-agent",
     visual: "sql",
   },
@@ -89,16 +94,17 @@ export const projects: Project[] = [
     id: "neural-network",
     index: "05",
     name: "NeuralNetworkFromScratch",
-    tagline: "No frameworks. Just NumPy and the math.",
+    tagline: "A two-layer neural network in NumPy.",
     description:
-      "A two-layer neural network built from first principles: forward pass, backpropagation, Kaiming initialization and L2 regularization. Written to understand what .fit() hides.",
+      "Forward pass, backpropagation, Kaiming initialization and L2 regularization written from first principles on a non-linear spiral dataset. No ML framework involved.",
     bullets: [
       "ReLU and softmax on a non-linear spiral dataset",
       "Decision-boundary plots and training metrics",
-      "Built for understanding, not for shipping a model",
+      "Written to understand what .fit() hides",
     ],
     tech: ["Python", "NumPy", "Matplotlib"],
     status: "Complete",
+    evidence: "2 layers · 0 ML frameworks",
     repo: "https://github.com/mavrii-dev/NeuralNetworkFromScratch",
     visual: "neural",
   },
@@ -106,7 +112,7 @@ export const projects: Project[] = [
     id: "byte",
     index: "06",
     name: "Byte Restaurant Chatbot",
-    tagline: "A waiter that never forgets an order.",
+    tagline: "A restaurant ordering chatbot with a live dashboard.",
     description:
       "A conversational ordering assistant for a restaurant, with a live order dashboard behind it. Built as a client-style demo with Flask and Groq.",
     bullets: [
@@ -116,6 +122,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "Flask", "Groq", "JavaScript"],
     status: "Prototype",
+    evidence: "2 stars · Flask + Groq",
     repo: "https://github.com/mavrii-dev/Byte-Restaurant-Chatbot",
     visual: "byte",
   },
@@ -178,7 +185,7 @@ export const experiments: Experiment[] = [
     index: "05",
     name: "Moodline",
     description:
-      "A notebook-first exploration. No README yet — the code is the documentation for now.",
+      "A notebook-first exploration. No README yet; the notebooks are the documentation.",
     tech: ["Jupyter", "Python"],
     status: "Exploratory",
     repo: "https://github.com/mavrii-dev/Moodline",
@@ -192,19 +199,6 @@ export const experiments: Experiment[] = [
     tech: ["Python", "Cohere", "SMTP"],
     status: "Archived",
     repo: "https://github.com/mavrii-dev/Job-Hunter-Agent",
-  },
-];
-
-export const extraExperiments = [
-  {
-    name: "TodoNano",
-    note: "C++ / Arduino",
-    repo: "https://github.com/mavrii-dev/TodoNano-",
-  },
-  {
-    name: "System Prompts",
-    note: "AI prompt collection",
-    repo: "https://github.com/mavrii-dev/System-Prompts-of-all-ai-tools-and-products",
   },
 ];
 

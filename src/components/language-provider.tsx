@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -75,13 +76,16 @@ export function LanguageProvider({
   children: React.ReactNode;
 }) {
   const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const pathname = usePathname();
 
   // Keep the document in sync with the active locale. Next.js re-applies the
   // server-rendered <title> while hydrating, so watch the head and re-assert
   // the localized title whenever it is overwritten.
   useEffect(() => {
-    const title = getCopy(locale).meta.title;
     document.documentElement.lang = localeTags[locale];
+    if (pathname !== "/") return;
+
+    const title = getCopy(locale).meta.title;
 
     const apply = () => {
       if (document.title !== title) document.title = title;
@@ -102,7 +106,7 @@ export function LanguageProvider({
       window.clearTimeout(timer);
       observer.disconnect();
     };
-  }, [locale]);
+  }, [locale, pathname]);
 
   const setLocale = useCallback((next: Locale) => {
     writeLocale(next);

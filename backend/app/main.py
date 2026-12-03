@@ -129,7 +129,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         }
 
     @app.post("/api/chat")
-    async def chat(payload: ChatRequest, request: Request) -> StreamingResponse:
+    async def chat(
+        payload: ChatRequest,
+        request: Request,
+        x_chat_token: str | None = Header(default=None),
+    ) -> StreamingResponse:
+        # When CHAT_API_TOKEN is set the endpoint is only reachable through the
+        # site proxy, so a third party cannot spend the Groq/Cohere quota.
+        if config.chat_api_token and x_chat_token != config.chat_api_token:
+            raise HTTPException(status_code=401, detail="Invalid chat token.")
         pipeline = pipeline_or_503(request)
         history = [
             {"role": turn.role, "content": turn.content}

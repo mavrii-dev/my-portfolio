@@ -1,8 +1,8 @@
-import { extraExperiments, experiments, projects } from "@/data/projects";
+import { experiments, projects } from "@/data/projects";
 import type { Copy } from "./types";
 
-// English copy for projects, experiments and extra repos is derived from the
-// source data so there is a single place to edit it.
+// English copy for projects and experiments is derived from the source data so
+// there is a single place to edit it.
 const projectCopy = Object.fromEntries(
   projects.map((project) => [
     project.id,
@@ -22,25 +22,21 @@ const experimentCopy = Object.fromEntries(
   ]),
 );
 
-const extraNoteCopy = Object.fromEntries(
-  extraExperiments.map((experiment) => [experiment.name, experiment.note]),
-);
-
 export const en: Copy = {
   meta: {
-    title: "Mavrii — AI/ML builder & experimenter",
+    title: "Mavrii — Independent AI engineer",
     description:
-      "Mavrii explores AI, builds software, and experiments with ideas that might become something bigger. Machine learning, LLMs, and autonomous agents — one project at a time.",
+      "Ali (Mavrii) is an independent developer building AI agents, retrieval systems and developer tools in Python. Explore AURA, ReelForge and Ask Mavrii.",
     ogDescription:
-      "Exploring machine learning, LLMs, and autonomous AI systems — one project at a time.",
+      "AI agents, retrieval systems and developer tools built in Python by Mavrii.",
   },
   site: {
-    role: "AI/ML enthusiast & builder",
+    role: "AI engineer",
     description:
-      "Mavrii explores AI, builds software, and experiments with ideas that might become something bigger. Machine learning, LLMs, and autonomous agents — one project at a time.",
+      "Ali (Mavrii) builds AI agents and developer tools in Python: AURA, ReelForge, and smaller tools for retrieval, fine-tuning and agents.",
     mascotAlt:
       "Mavrii's mascot: a round white character wearing black sunglasses and a wide smile",
-    menuNote: "Open to collabs, internships & interesting problems",
+    menuNote: "Email is the fastest way to reach me.",
     skipToContent: "Skip to content",
     social: {
       github: "GitHub",
@@ -49,124 +45,81 @@ export const en: Copy = {
     },
     nav: {
       work: "Work",
-      lab: "Lab",
+      lab: "Experiments",
       about: "About",
       stack: "Stack",
       contact: "Contact",
     },
   },
   hero: {
-    badge: "Open to collaborations & internships",
-    eyebrow: "AI / ML · building in public",
-    greeting: "Hey, I'm",
-    lede: "I explore AI, build software, and experiment with ideas that might become something bigger.",
-    now: "Currently exploring machine learning, LLMs, and autonomous AI systems — one project at a time.",
-    ctaWork: "Explore the work",
-    ctaContact: "Say hello",
-    scroll: "Scroll to explore",
-    portfolio: "Portfolio / 2026",
-  },
-  mascot: {
-    status: "status — building",
-    fig: "fig. 01 — the mascot",
-    id: "mavrii / 001",
-    portraitLabel: "status — learning",
-    phrases: [
-      "building agents",
-      "breaking things",
-      "reading the source",
-      "shipping small",
-      "still learning",
-    ],
-    circleText: "learn by building · break things ·",
-  },
-  marquee: {
-    items: [
-      "Learn by building",
-      "Break things",
-      "Read the source",
-      "Ship small",
-      "Stay curious",
-      "Ask why",
-    ],
-    secondary: [
-      "Take it apart",
-      "Write it down",
-      "Read the docs",
-      "Iterate",
-      "Stay humble",
-      "Build the thing",
-    ],
-    ariaLabel:
-      "Learn by building, break things, read the source, ship small, stay curious, ask why",
+    status: "Building AURA, a LangGraph desktop agent",
+    eyebrow: "AI engineering · Python",
+    greeting: "I'm",
+    lede: "I build AI agents and the tools around them. AURA is a desktop assistant with 15 tools; ReelForge turns a script into a captioned vertical video.",
+    now: "Currently building AURA and ReelForge. I also train small models and rebuild the math when I need to understand it.",
+    ctaWork: "See the work",
+    ctaContact: "Email me",
+    scroll: "Scroll",
   },
   work: {
     label: "Selected work",
     title: {
-      lead: "Things I ",
-      accent: "built",
-      tail: " to learn.",
+      lead: "Projects I ",
+      accent: "use and maintain",
+      tail: ".",
     },
     intro:
-      "Some are polished. Some are experiments that got out of hand. All of them taught me something.",
-    moreIndex: "07 / more",
-    moreTitle: "There's more where that came from.",
-    moreBody:
-      "Older experiments, half-finished ideas, and whatever I'm building next.",
-    footnote:
-      "Statuses reflect the repositories right now. Unfinished things are labelled unfinished.",
-    allRepos: "All repositories on GitHub",
+      "Two of these run on my machine every day. The rest are smaller tools I built to test an idea.",
+    featuredLabel: "Featured",
+    listLabel: "More projects",
+    evidenceLabel: "Evidence",
+    allRepos: "All repositories",
   },
   card: {
-    viewRepository: "View repository",
+    viewRepository: "Repository",
     liveDemo: "Live demo",
-    openSource: "Open source",
   },
   lab: {
-    label: "The lab",
+    label: "Experiments",
     title: {
-      lead: "Experiments, ",
-      accent: "not products.",
-      tail: "",
+      lead: "Smaller ",
+      accent: "experiments",
+      tail: ".",
     },
     intro:
-      "Smaller things I poke at when an idea won't leave me alone. Some work. Some are half-finished. That's the point.",
-    alsoOnGithub: "Also on GitHub",
+      "Repositories I open when I want to test a specific idea: agent loops, fine-tuning, image tooling and notebooks.",
   },
   about: {
     label: "About",
     title: {
-      lead: "Still early. ",
-      accent: "Building anyway.",
-      tail: "",
+      lead: "I build agents ",
+      accent: "and the tools they use",
+      tail: ".",
     },
-    quote: "Just a normal teen with not so normal interests.",
-    quoteSource: "— from the Recreating Neural Networks README",
-    lead: "I'm an AI/ML enthusiast and intermediate developer who learns by building. Most of what I know came from opening a blank file, getting it wrong, and trying again.",
+    lead: "I built AURA, a desktop AI assistant that runs a LangGraph agent with 15 tools and handles web search, local documents, reminders and image generation.",
     body: [
-      "I'm interested in how intelligent systems actually work — not just how to call them. That's why I rebuilt neural networks from scratch in NumPy, and why I keep taking agents apart to see where they break.",
-      "Right now I'm going deeper on machine learning, LLMs and autonomous agents. I like the messy middle between a demo and something people would actually use.",
-      "Long term, I want to build an AI company. Short term, I want to keep shipping things that teach me something. If that sounds like your kind of thing, we should talk.",
+      "I'm Ali, Mavrii online. I work in Python on the parts that make an agent usable: tool calls, memory, retrieval and the interface around it. AURA started as a chat window and now handles web search, local documents, reminders and image generation.",
+      "I also train and fine-tune small models. I rebuilt neural networks in NumPy to understand backprop, then worked through Neural Networks from Scratch chapter by chapter and turned it into a small Keras-style library.",
+      "Right now I'm tightening ReelForge's render pipeline and testing a Qwen2.5-0.5B LoRA for Python. Email is the fastest way to reach me.",
     ],
     facts: [
-      { label: "Focus", value: "AI/ML · LLMs · agents" },
+      { label: "Focus", value: "Agents, retrieval, fine-tuning" },
       { label: "Primary language", value: "Python" },
-      { label: "Currently", value: "Learning in public" },
-      { label: "Open to", value: "Collabs, internships, good problems" },
+      { label: "Building now", value: "AURA · ReelForge" },
     ],
+    snippetLabel: "AURA",
+    snippetCaption: "Tool wiring, simplified.",
   },
   stack: {
     label: "Stack",
     title: {
-      lead: "Tools I ",
-      accent: "actually",
-      tail: " reach for.",
+      lead: "What I ",
+      accent: "actually use",
+      tail: ".",
     },
-    intro:
-      "No percentage bars. I'm still learning most of this, and the list changes as projects demand it.",
     groups: [
       {
-        label: "Core",
+        label: "Languages",
         items: ["Python", "TypeScript / JavaScript", "C++"],
       },
       {
@@ -183,6 +136,7 @@ export const en: Copy = {
       {
         label: "Build",
         items: [
+          "FastAPI",
           "Flask",
           "Streamlit",
           "PyQt5 / PyQt6",
@@ -196,41 +150,29 @@ export const en: Copy = {
         items: ["Git", "Linux", "uv", "Groq / Cohere APIs"],
       },
     ],
-    deeperLead: "Going deeper",
-    deeperBody: "agent architectures, fine-tuning, and evaluation.",
-    deeperNote: "The list is not a skill bar",
   },
   contact: {
     label: "Contact",
     title: {
-      lead: "Got something ",
-      accent: "worth building?",
-      tail: "",
+      lead: "Send me a ",
+      accent: "problem",
+      tail: ".",
     },
     intro:
-      "I'm open to developer collaborations, open-source work, internships, and AI projects with an interesting problem. If you're building something and think I could help, my inbox is open.",
+      "I'm open to AI engineering work, collaborations, and projects where the problem is specific. Email is the fastest route.",
     emailMe: "Email me",
     copyEmail: "Copy email",
     copied: "Copied",
-    replies: "Replies when I'm not deep in a bug",
-    mascotLabel: "status — say hi",
-    sayHi: "say hi.",
   },
   footer: {
-    tagline:
-      "AI/ML builder. Learning in public, shipping in small batches.",
-    copyright: "© Mavrii. Built with Next.js.",
-    noFake: "No fake metrics. Just projects.",
+    tagline: "AI engineer. Agents, tools and small models in Python.",
+    copyright: "© 2026 Mavrii. All rights reserved.",
     backToTop: "Back to top ↑",
-    github: "GitHub",
-    huggingface: "Hugging Face",
-  },
-  intro: {
-    loading: "loading the good stuff",
+    builtWith: "Built with Next.js",
   },
   notFound: {
-    title: "This page doesn't exist. Yet.",
-    body: "Maybe it's still an experiment. The good stuff is back home.",
+    title: "This page doesn't exist.",
+    body: "The link may be wrong, or the page may not have been built yet.",
     back: "Back to the portfolio",
   },
   toggle: {
@@ -244,8 +186,8 @@ export const en: Copy = {
     title: "Ask Mavrii",
     subtitle: "AI guide to Ali's work",
     greeting:
-      "Hey — I'm Ask Mavrii, the AI assistant for this portfolio. Ask me about Ali's projects, how he learns, or what he's working on next.",
-    placeholder: "Ask about Ali's projects, skills, or journey…",
+      "I'm Ask Mavrii, the assistant for this portfolio. Ask about Ali's projects, how he works, or what he's building now.",
+    placeholder: "Ask about Ali's projects, skills or experience…",
     send: "Send",
     stop: "Stop",
     clear: "Clear conversation",
@@ -253,7 +195,7 @@ export const en: Copy = {
     suggestionsLabel: "Try asking",
     suggestions: [
       "What is Ali building right now?",
-      "Which project best shows how he thinks?",
+      "Which project best shows how he works?",
       "How did Ali get into AI?",
       "What tools does Ali actually use?",
     ],
@@ -271,5 +213,4 @@ export const en: Copy = {
   },
   projects: projectCopy,
   experiments: experimentCopy,
-  extraNotes: extraNoteCopy,
 };

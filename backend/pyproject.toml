@@ -1,0 +1,16 @@
+[project]
+name = "ask-mavrii-api"
+version = "1.0.0"
+description = "FastAPI backend for the Ask Mavrii RAG assistant."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.34,<1",
+    "httpx>=0.28,<1",
+    "chromadb>=1.0,<2",
+    "python-dotenv>=1.0,<2",
+]
+
+# Vercel builds this directory as a Python function and routes every request to
+# the FastAPI application in `app/main.py`. The same dependency list lives in
+# requirements.txt so that `pip install -r requirements.txt` works locally.

@@ -1,12 +1,19 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/data/projects";
 import { siteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: siteUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  const pages = ["", "/projects", "/about", "/contact", "/ask"].map((path) => ({
+    url: `${siteUrl}${path}`,
+    changeFrequency: "monthly" as const,
+    priority: path === "" ? 1 : 0.8,
+  }));
+
+  const projectPages = projects.map((project) => ({
+    url: `${siteUrl}/projects/${project.id}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...pages, ...projectPages];
 }

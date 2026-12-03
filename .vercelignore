@@ -1,0 +1,8 @@
+# Secrets and local-only artefacts must never be uploaded to Vercel.
+backend/.env
+backend/.env.local
+.env
+.env.local
+backend/.pytest_cache
+backend/.chroma
+backend/.venv

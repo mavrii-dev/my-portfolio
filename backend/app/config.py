@@ -11,8 +11,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(REPO_ROOT / "backend" / ".env")
+# The backend directory is the parent of this package. It is the project root
+# both locally and inside the deployed function bundle, so every default path
+# is derived from it instead of from the repository root.
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+load_dotenv(BACKEND_DIR / ".env")
 
 
 def _env(name: str, default: str = "") -> str:
@@ -62,6 +65,7 @@ class Settings:
     max_history_turns: int
     cors_origins: list[str]
     ingest_token: str
+    chat_api_token: str = ""
 
     @property
     def groq_configured(self) -> bool:
@@ -78,8 +82,8 @@ class Settings:
 
 def load_settings() -> Settings:
     """Build settings from environment variables."""
-    knowledge_dir = _env_path("KNOWLEDGE_DIR", REPO_ROOT / "knowledge")
-    chroma_path = _env_path("CHROMA_PATH", REPO_ROOT / "backend" / ".chroma")
+    knowledge_dir = _env_path("KNOWLEDGE_DIR", BACKEND_DIR / "knowledge")
+    chroma_path = _env_path("CHROMA_PATH", BACKEND_DIR / ".chroma")
 
     origins = [
         origin.strip()
@@ -111,4 +115,5 @@ def load_settings() -> Settings:
         max_history_turns=_env_int("MAX_HISTORY_TURNS", 12),
         cors_origins=origins,
         ingest_token=_env("INGEST_TOKEN"),
+        chat_api_token=_env("CHAT_API_TOKEN"),
     )

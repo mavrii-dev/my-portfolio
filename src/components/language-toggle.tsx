@@ -17,7 +17,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       title={label}
       lang={next === "zh" ? "zh-Hans" : "en"}
       className={cn(
-        "inline-flex h-9 items-center justify-center rounded-full border border-line px-3 text-[0.7rem] font-medium tracking-wide text-ink transition-colors hover:border-ink/40 hover:bg-card",
+        "inline-flex h-9 items-center justify-center rounded-full border border-line px-3 text-[0.7rem] font-medium tracking-wide text-ink transition-colors hover:border-muted/50 hover:bg-raise",
         className,
       )}
     >

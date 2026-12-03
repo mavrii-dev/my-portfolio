@@ -1,7 +1,9 @@
 "use client";
 
+import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { CodeBlock } from "@/components/chat/code-block";
 import { cn } from "@/lib/utils";
 
 export function ChatMarkdown({
@@ -16,6 +18,17 @@ export function ChatMarkdown({
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          pre({ children }) {
+            return <>{children}</>;
+          },
+          code({ className, children }) {
+            const language = /language-([\w-]+)/.exec(className ?? "")?.[1];
+            const text = String(children).replace(/\n$/, "");
+            if (language || text.includes("\n")) {
+              return <CodeBlock code={text} language={language ?? ""} />;
+            }
+            return <code className={className}>{children as ReactNode}</code>;
+          },
           a({ href, children }) {
             const external = Boolean(href?.startsWith("http"));
             return (
@@ -26,6 +39,13 @@ export function ChatMarkdown({
               >
                 {children}
               </a>
+            );
+          },
+          table({ children }) {
+            return (
+              <div className="overflow-x-auto">
+                <table>{children}</table>
+              </div>
             );
           },
         }}

@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
+import { getUiCopy } from "@/lib/ui-copy";
 
 export function CopyEmail({ email }: { email: string }) {
-  const { t } = useLanguage();
+  const { locale } = useLanguage();
+  const ui = getUiCopy(locale);
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | null>(null);
 
@@ -31,14 +33,14 @@ export function CopyEmail({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-live="polite"
-      className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-card"
+      className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-raise"
     >
       {copied ? (
         <Check className="size-4 text-accent" aria-hidden="true" />
       ) : (
         <Copy className="size-4" aria-hidden="true" />
       )}
-      {copied ? t.contact.copied : t.contact.copyEmail}
+      {copied ? ui.common.copied : ui.common.copyEmail}
     </button>
   );
 }

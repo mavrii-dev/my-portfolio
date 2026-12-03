@@ -49,7 +49,7 @@ export function SocialLinks({
               : {})}
             aria-label={t.site.social[key]}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border border-line text-muted transition-colors hover:border-ink/40 hover:bg-card hover:text-ink",
+              "inline-flex items-center gap-2 rounded-full border border-line text-muted transition-colors hover:border-muted/50 hover:bg-raise hover:text-ink",
               showLabels
                 ? "whitespace-nowrap px-4 py-2 text-sm"
                 : "size-9 justify-center",

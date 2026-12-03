@@ -1,6 +1,6 @@
 # mavrii.dev
 
-Personal portfolio for **Mavrii** — an AI/ML enthusiast and builder learning in public.
+Personal portfolio for **Mavrii** — an AI engineer building agents and tools in Python.
 
 The site is a single-page portfolio built around a custom mascot, editorial typography, and a warm paper-and-ink palette. It covers selected work, a lab of experiments, a short about section, the tools I actually use, and a contact block.
 
@@ -58,10 +58,10 @@ The chat assistant is a separate FastAPI service in `backend/`. It uses:
 
 ### 1. Add your knowledge
 
-Edit the Markdown files in [`knowledge/`](./knowledge):
+Edit the Markdown files in [`backend/knowledge/`](./backend/knowledge):
 
 ```
-knowledge/
+backend/knowledge/
   about.md
   skills.md
   projects.md
@@ -73,7 +73,7 @@ knowledge/
   faq.md
 ```
 
-Facts only, and keep full project URLs in the files if you want the assistant to link them. `knowledge/README.md`, `knowledge/system_prompt.md`, files starting with `_`, and nested drafts are not indexed. Files containing only a TODO comment are skipped until you fill them. `system_prompt.md` is kept as documentation; the runtime instructions live in `backend/app/prompts.py`.
+Facts only, and keep full project URLs in the files if you want the assistant to link them. `backend/knowledge/README.md`, `backend/knowledge/system_prompt.md`, files starting with `_`, and nested drafts are not indexed. Files containing only a TODO comment are skipped until you fill them. `system_prompt.md` is kept as documentation; the runtime instructions live in `backend/app/prompts.py`.
 
 The backend indexes the directory on startup and re-indexes when it restarts after a file changes. To re-index while it is running:
 

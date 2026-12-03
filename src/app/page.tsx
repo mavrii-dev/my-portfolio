@@ -1,11 +1,7 @@
 import { About } from "@/components/about";
-import { Contact } from "@/components/contact";
-import { Footer } from "@/components/footer";
+import { AskTeaser } from "@/components/ask-teaser";
 import { Hero } from "@/components/hero";
-import { Lab } from "@/components/lab";
-import { Marquee } from "@/components/marquee";
-import { ScrollProgress } from "@/components/scroll-progress";
-import { SiteHeader } from "@/components/site-header";
+import { SiteFrame } from "@/components/site-frame";
 import { Stack } from "@/components/stack";
 import { Work } from "@/components/work";
 import { en } from "@/lib/i18n";
@@ -24,9 +20,9 @@ const jsonLd = {
   knowsAbout: [
     "Machine learning",
     "Large language models",
-    "Autonomous AI agents",
+    "AI agents",
+    "Retrieval augmented generation",
     "Python",
-    "Neural networks",
   ],
 };
 
@@ -37,18 +33,13 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SiteHeader />
-      <ScrollProgress />
-      <main id="main" tabIndex={-1}>
+      <SiteFrame>
         <Hero />
-        <Marquee />
         <Work />
-        <Lab />
         <About />
         <Stack />
-        <Contact />
-      </main>
-      <Footer />
+        <AskTeaser />
+      </SiteFrame>
     </>
   );
 }

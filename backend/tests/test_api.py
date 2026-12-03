@@ -111,6 +111,27 @@ def test_chat_rejects_blank_message(tmp_path: Path) -> None:
     assert response.status_code == 422
 
 
+def test_chat_requires_proxy_token_when_configured(
+    tmp_path: Path, monkeypatch
+) -> None:
+    settings = make_settings(tmp_path)
+    settings = Settings(**{**settings.__dict__, "chat_api_token": "secret"})
+    pipeline = FakePipeline()
+    monkeypatch.setattr(main, "build_pipeline", lambda _: pipeline)
+    monkeypatch.setattr(main, "sync_knowledge", no_sync)
+
+    with TestClient(main.create_app(settings)) as client:
+        denied = client.post("/api/chat", json={"message": "hello"})
+        allowed = client.post(
+            "/api/chat",
+            json={"message": "hello"},
+            headers={"x-chat-token": "secret"},
+        )
+
+    assert denied.status_code == 401
+    assert allowed.status_code == 200
+
+
 def test_ingest_requires_token(tmp_path: Path, monkeypatch) -> None:
     settings = make_settings(tmp_path)
     settings = Settings(**{**settings.__dict__, "ingest_token": "secret"})

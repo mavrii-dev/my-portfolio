@@ -34,7 +34,7 @@ export type Copy = {
     nav: Record<"work" | "lab" | "about" | "stack" | "contact", string>;
   };
   hero: {
-    badge: string;
+    status: string;
     eyebrow: string;
     greeting: string;
     lede: string;
@@ -42,59 +42,38 @@ export type Copy = {
     ctaWork: string;
     ctaContact: string;
     scroll: string;
-    portfolio: string;
-  };
-  mascot: {
-    status: string;
-    fig: string;
-    id: string;
-    portraitLabel: string;
-    phrases: string[];
-    circleText: string;
-  };
-  marquee: {
-    items: string[];
-    secondary: string[];
-    ariaLabel: string;
   };
   work: {
     label: string;
     title: Localized;
     intro: string;
-    moreIndex: string;
-    moreTitle: string;
-    moreBody: string;
-    footnote: string;
+    featuredLabel: string;
+    listLabel: string;
+    evidenceLabel: string;
     allRepos: string;
   };
   card: {
     viewRepository: string;
     liveDemo: string;
-    openSource: string;
   };
   lab: {
     label: string;
     title: Localized;
     intro: string;
-    alsoOnGithub: string;
   };
   about: {
     label: string;
     title: Localized;
-    quote: string;
-    quoteSource: string;
     lead: string;
     body: string[];
     facts: { label: string; value: string }[];
+    snippetLabel: string;
+    snippetCaption: string;
   };
   stack: {
     label: string;
     title: Localized;
-    intro: string;
     groups: { label: string; items: string[] }[];
-    deeperLead: string;
-    deeperBody: string;
-    deeperNote: string;
   };
   contact: {
     label: string;
@@ -103,20 +82,12 @@ export type Copy = {
     emailMe: string;
     copyEmail: string;
     copied: string;
-    replies: string;
-    mascotLabel: string;
-    sayHi: string;
   };
   footer: {
     tagline: string;
     copyright: string;
-    noFake: string;
     backToTop: string;
-    github: string;
-    huggingface: string;
-  };
-  intro: {
-    loading: string;
+    builtWith: string;
   };
   notFound: {
     title: string;
@@ -154,5 +125,4 @@ export type Copy = {
   };
   projects: Record<string, ProjectCopy>;
   experiments: Record<string, ExperimentCopy>;
-  extraNotes: Record<string, string>;
 };

@@ -3,6 +3,16 @@ export const maxDuration = 60;
 const upstream =
   process.env.CHAT_API_URL?.replace(/\/+$/, "") ?? "http://127.0.0.1:8000";
 
+// Shared secret for the upstream backend. When it is configured the backend
+// only accepts requests coming from this proxy.
+const chatToken = process.env.CHAT_API_TOKEN;
+
+function upstreamHeaders(): Record<string, string> {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (chatToken) headers["x-chat-token"] = chatToken;
+  return headers;
+}
+
 function unavailable(message: string, status = 502) {
   return Response.json({ error: message }, { status });
 }
@@ -19,7 +29,7 @@ export async function POST(request: Request) {
     const body = await request.text();
     const response = await fetch(`${upstream}/api/chat`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: upstreamHeaders(),
       body,
       signal: request.signal,
       cache: "no-store",

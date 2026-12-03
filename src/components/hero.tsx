@@ -1,215 +1,138 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type Variants,
-} from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, ArrowUp, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { MascotStage } from "@/components/mascot";
-import { SocialLinks } from "@/components/social-links";
-
-const ease = [0.16, 1, 0.3, 1] as const;
-const name = "Mavrii";
-
-const container: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.07, delayChildren: 0.12 },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease },
-  },
-};
+import { getUiCopy } from "@/lib/ui-copy";
 
 export function Hero() {
-  const { t } = useLanguage();
+  const router = useRouter();
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const spotRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
-  const mascotY = useTransform(scrollYProgress, [0, 1], [0, -54]);
+  const { locale } = useLanguage();
+  const ui = getUiCopy(locale);
+  const [prompt, setPrompt] = useState("");
 
-  function handleSpotlight(event: React.PointerEvent<HTMLElement>) {
-    if (reduce || event.pointerType !== "mouse" || !spotRef.current) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    spotRef.current.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-    spotRef.current.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const question = prompt.trim();
+    router.push(
+      question ? `/ask?q=${encodeURIComponent(question)}` : "/ask",
+    );
   }
 
   return (
     <section
-      ref={sectionRef}
       id="top"
-      onPointerMove={handleSpotlight}
-      className="relative overflow-hidden pt-[68px]"
+      className="relative overflow-hidden border-b border-line"
     >
       <div
         className="grid-lines mask-fade-b pointer-events-none absolute inset-0 opacity-70"
         aria-hidden="true"
       />
-      <div ref={spotRef} className="hero-spotlight" aria-hidden="true" />
-      <div
-        className="aurora aurora-1 left-[-12%] top-[8%] size-72 opacity-70 sm:size-96"
-        aria-hidden="true"
-      />
-      <div
-        className="aurora aurora-2 bottom-[6%] right-[-8%] size-64 opacity-60 sm:size-80"
-        aria-hidden="true"
-      />
-      <div className="container-x relative z-10 flex min-h-[calc(100svh-68px)] flex-col justify-center py-14 lg:py-20">
+      <div className="hero-glow" aria-hidden="true" />
+
+      <div className="container-x relative z-10 pb-16 pt-20 sm:pt-24 lg:pb-20 lg:pt-28">
         <motion.div
-          variants={container}
-          initial={reduce ? false : "hidden"}
-          animate="show"
-          style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
-          className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8"
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-4xl text-center"
         >
-          <div className="lg:col-span-7">
-            <motion.div variants={item}>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card/70 px-3.5 py-2 transition-colors hover:border-ink/30"
-              >
-                <span className="pulse-dot size-1.5 rounded-full bg-accent text-accent" />
-                <span className="label text-muted">{t.hero.badge}</span>
-              </a>
-            </motion.div>
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card/80 px-3 py-1.5 backdrop-blur-sm">
+            <span className="pulse-dot size-1.5 rounded-full bg-accent text-accent" />
+            <span className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-muted">
+              {ui.home.kicker}
+            </span>
+          </span>
 
-            <motion.p variants={item} className="label mt-8 text-muted">
-              {t.hero.eyebrow}
-            </motion.p>
+          <h1 className="mt-7 text-balance text-[clamp(2.7rem,6.6vw,5.2rem)] font-medium leading-[1.02] tracking-[-0.055em]">
+            {ui.home.titleA}
+            <br />
+            <span className="text-muted">
+              {ui.home.titleB}
+              {ui.home.titleC}
+            </span>
+          </h1>
 
-            <motion.h1 variants={item} className="relative mt-4">
-              <span className="block text-[clamp(1.55rem,3.2vw,2.35rem)] font-medium tracking-[-0.035em] text-muted">
-                {t.hero.greeting}
-              </span>
-              <span className="display-serif relative mt-1 block text-[clamp(4.2rem,13vw,9.6rem)] italic leading-[0.82] tracking-[-0.045em]">
-                <span className="inline-block">
-                  {name.split("").map((letter, index) => (
-                    <motion.span
-                      key={`${letter}-${index}`}
-                      className="inline-block will-change-transform"
-                      initial={
-                        reduce ? false : { y: "0.6em", opacity: 0, rotate: 6 }
-                      }
-                      animate={{ y: 0, opacity: 1, rotate: 0 }}
-                      transition={{
-                        delay: 0.38 + index * 0.055,
-                        duration: 0.9,
-                        ease,
-                      }}
-                    >
-                      {letter}
-                    </motion.span>
-                  ))}
-                  <motion.span
-                    className="inline-block not-italic text-accent"
-                    initial={reduce ? false : { scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.78, duration: 0.5, ease }}
-                  >
-                    .
-                  </motion.span>
-                </span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className="sparkle absolute -right-2 top-2 size-6 text-accent sm:right-2 sm:top-4 sm:size-8"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 0l1.6 8.4L22 10l-8.4 1.6L12 20l-1.6-8.4L2 10l8.4-1.6L12 0Z" />
-                </svg>
-              </span>
-            </motion.h1>
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-[1.02rem] leading-relaxed text-muted sm:text-[1.08rem]">
+            {ui.home.intro}
+          </p>
 
-            <motion.p
-              variants={item}
-              className="mt-8 max-w-xl text-pretty text-[clamp(1.05rem,1.65vw,1.28rem)] leading-[1.55] text-ink/85"
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
             >
-              {t.hero.lede}
-            </motion.p>
-
-            <motion.div
-              variants={item}
-              className="mt-5 border-l-2 border-accent pl-4"
+              {ui.home.primaryCta}
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              href="/ask"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-raise"
             >
-              <p className="max-w-lg text-pretty text-sm leading-relaxed text-muted">
-                {t.hero.now}
-              </p>
-            </motion.div>
-
-            <motion.div
-              variants={item}
-              className="mt-9 flex flex-wrap items-center gap-3"
-            >
-              <a
-                href="#work"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform duration-300 hover:-translate-y-0.5"
-              >
-                {t.hero.ctaWork}
-                <ArrowDown
-                  className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-card"
-              >
-                {t.hero.ctaContact}
-                <ArrowUpRight
-                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-              <SocialLinks className="ml-1" />
-            </motion.div>
+              <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
+              {ui.home.secondaryCta}
+            </Link>
           </div>
 
-          <motion.div variants={item} className="lg:col-span-5">
-            <motion.div style={reduce ? undefined : { y: mascotY }}>
-              <MascotStage />
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.9, duration: 0.7 }}
-          className="mt-16 flex items-center justify-between border-t border-line pt-5"
-        >
-          <a
-            href="#work"
-            className="group inline-flex items-center gap-3 text-muted transition-colors hover:text-ink"
+          <form
+            onSubmit={submit}
+            className="mx-auto mt-12 w-full max-w-2xl text-left"
           >
-            <span className="label">{t.hero.scroll}</span>
-            <span
-              className="relative block h-6 w-px overflow-hidden bg-line"
-              aria-hidden="true"
-            >
-              <span className="scroll-cue absolute inset-x-0 top-0 h-2 bg-accent" />
-            </span>
-          </a>
-          <span className="label hidden text-muted sm:block">
-            {t.hero.portfolio}
-          </span>
+            <div className="rounded-xl border border-line bg-card p-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.35)] transition-colors focus-within:border-muted/50">
+              <div className="flex items-center gap-2">
+                <Sparkles
+                  className="ml-2.5 size-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <input
+                  value={prompt}
+                  onChange={(event) => setPrompt(event.target.value)}
+                  placeholder={ui.home.promptPlaceholder}
+                  aria-label={ui.home.promptPlaceholder}
+                  maxLength={2000}
+                  className="h-10 min-w-0 flex-1 bg-transparent px-1 text-sm text-ink outline-none placeholder:text-muted/70"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-[0.8rem] font-medium text-paper transition-opacity hover:opacity-85"
+                >
+                  <span className="hidden sm:inline">{ui.home.promptSend}</span>
+                  <ArrowUp className="size-3.5" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="flex items-center justify-between gap-3 px-3 pb-1.5 pt-1.5">
+                <span className="text-[0.66rem] text-muted/80">
+                  {ui.home.promptHint}
+                </span>
+                <Link
+                  href="/ask"
+                  className="text-[0.66rem] font-medium text-muted transition-colors hover:text-accent"
+                >
+                  Ask Mavrii
+                </Link>
+              </div>
+            </div>
+          </form>
+
+          <dl className="mx-auto mt-14 grid max-w-3xl gap-px overflow-hidden rounded-xl border border-line bg-line text-left sm:grid-cols-3">
+            {ui.home.proof.map((item) => (
+              <div key={item.value} className="bg-card/70 p-4 sm:p-5">
+                <dt className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-accent">
+                  {item.value}
+                </dt>
+                <dd className="mt-1.5 text-[0.8rem] leading-relaxed text-muted">
+                  {item.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </motion.div>
       </div>
     </section>

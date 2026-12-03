@@ -40,7 +40,7 @@ I believe curiosity is one of the most valuable things a person can have.
 
 I don't want to simply learn about technology. I want to understand it, experiment with it, and build useful things with it.
 
-I'm still early in my journey, and that's exactly why I enjoy exploring.
+I'm early in my career, and that's exactly why I enjoy exploring.
 
 ## Online Identity
 
@@ -51,6 +51,6 @@ I'm still early in my journey, and that's exactly why I enjoy exploring.
 
 ## Important Context
 
-I'm a student and an aspiring AI engineer and founder. I am still learning and developing my skills.
+I'm a student and an aspiring AI engineer and founder. I develop my skills through hands-on projects.
 
 Do not portray me as an experienced professional, established entrepreneur, or AI researcher.

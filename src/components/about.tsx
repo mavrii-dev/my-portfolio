@@ -1,66 +1,99 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { MascotPortrait } from "@/components/mascot";
 import { Reveal } from "@/components/reveal";
-import { SectionHeading } from "@/components/section-heading";
+import { SectionLabel } from "@/components/ui";
+import { getUiCopy } from "@/lib/ui-copy";
+
+function AgentSnippet() {
+  return (
+    <div className="overflow-hidden rounded-xl border border-line bg-card">
+      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+        <span className="font-mono text-[0.64rem] text-muted">
+          aura / agent.py
+        </span>
+        <span className="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-accent">
+          Python
+        </span>
+      </div>
+      <pre className="overflow-x-auto p-4 font-mono text-[0.7rem] leading-[1.8] text-ink/85 sm:p-5">
+        <code>
+          <span className="text-muted">from</span> langgraph.prebuilt{" "}
+          <span className="text-muted">import</span> create_react_agent{"\n\n"}
+          tools = [{"\n"}
+          {"    "}web_search,{"\n"}
+          {"    "}read_document,{"\n"}
+          {"    "}set_reminder,{"\n"}
+          {"    "}generate_image,{"\n"}
+          ]{"\n\n"}
+          agent = create_react_agent({"\n"}
+          {"    "}model=groq_chat,{"\n"}
+          {"    "}tools=tools,{"\n"}
+          {"    "}checkpointer=sqlite_memory,{"\n"}
+          )
+        </code>
+      </pre>
+    </div>
+  );
+}
 
 export function About() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const ui = getUiCopy(locale);
 
   return (
-    <section id="about" className="container-x scroll-mt-20 py-24 sm:py-32">
-      <SectionHeading
-        index="03"
-        label={t.about.label}
-        title={
-          <>
+    <section id="about" className="scroll-mt-20 border-b border-line py-20 sm:py-28">
+      <div className="container-x grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <Reveal>
+          <SectionLabel>{ui.nav.about}</SectionLabel>
+          <h2 className="mt-4 max-w-xl text-balance text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] tracking-[-0.045em]">
             {t.about.title.lead}
-            <span className="display-serif italic">{t.about.title.accent}</span>
+            {t.about.title.accent}
             {t.about.title.tail}
-          </>
-        }
-      />
+          </h2>
 
-      <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
-            <MascotPortrait className="max-w-[360px]" />
-            <figure className="mt-8 max-w-sm">
-              <blockquote className="display-serif text-pretty text-2xl italic leading-snug text-ink/90">
-                &ldquo;{t.about.quote}&rdquo;
-              </blockquote>
-              <figcaption className="label mt-3 text-muted">
-                {t.about.quoteSource}
-              </figcaption>
-            </figure>
-          </div>
-        </div>
+          <p className="mt-5 max-w-xl text-pretty text-[1.02rem] leading-relaxed text-ink/85">
+            {t.about.lead}
+          </p>
+          <p className="mt-4 max-w-xl text-pretty text-[0.92rem] leading-relaxed text-muted">
+            {t.about.body[0]}
+          </p>
 
-        <div className="lg:col-span-7">
-          <Reveal>
-            <p className="text-pretty text-[clamp(1.25rem,2.2vw,1.7rem)] leading-[1.45] tracking-[-0.025em]">
-              {t.about.lead}
-            </p>
-          </Reveal>
-
-          <div className="mt-8 space-y-5 text-[0.98rem] leading-[1.8] text-muted">
-            {t.about.body.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          <dl className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+            {t.about.facts.map((fact) => (
+              <div key={fact.label} className="bg-card p-4">
+                <dt className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1.5 text-[0.82rem] font-medium leading-snug">
+                  {fact.value}
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
 
-          <Reveal delay={0.08}>
-            <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-              {t.about.facts.map((fact) => (
-                <div key={fact.label} className="bg-card p-5">
-                  <dt className="label text-muted">{fact.label}</dt>
-                  <dd className="mt-2 text-sm font-medium">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
+          <Link
+            href="/about"
+            className="group mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
+          >
+            {ui.nav.about}
+            <ArrowRight
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </Reveal>
+
+        <Reveal delay={0.06}>
+          <div className="lg:sticky lg:top-24">
+            <AgentSnippet />
+            <p className="mt-3 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-muted">
+              {t.about.snippetCaption}
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

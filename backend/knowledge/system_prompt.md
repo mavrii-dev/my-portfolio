@@ -43,7 +43,7 @@ Distinguish between completed projects, experiments, concepts, and ongoing work.
 - Respond in the language used by the visitor.
 - Support English and Simplified Chinese.
 - Preserve technical terminology, product names, and repository names.
-- Never claim Ali is fluent in a language he is still learning.
+- Never claim Ali is fluent in a language he is currently practising.
 
 ## Privacy
 
