@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail } from "lucide-react";
+import { Envelope } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/language-provider";
 import { GitHubIcon, HuggingFaceIcon } from "@/components/icons";
 import { site } from "@/lib/site";
@@ -22,7 +22,7 @@ export const socials = [
   {
     key: "email",
     href: `mailto:${site.email}`,
-    icon: Mail,
+    icon: Envelope,
     external: false,
   },
 ] as const;
@@ -49,7 +49,7 @@ export function SocialLinks({
               : {})}
             aria-label={t.site.social[key]}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border border-line text-muted transition-colors hover:border-muted/50 hover:bg-raise hover:text-ink",
+              "inline-flex items-center gap-2 rounded-lg border border-line text-muted transition-colors duration-300 hover:border-muted/50 hover:bg-raise hover:text-ink",
               showLabels
                 ? "whitespace-nowrap px-4 py-2 text-sm"
                 : "size-9 justify-center",

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/language-provider";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
@@ -8,6 +8,15 @@ import { SiteFrame } from "@/components/site-frame";
 import { SectionLabel, StatusBadge, TechTag } from "@/components/ui";
 import { experiments, projects } from "@/data/projects";
 import { getUiCopy } from "@/lib/ui-copy";
+
+const projectLayout = [
+  "lg:col-span-7",
+  "lg:col-span-5",
+  "lg:col-span-5",
+  "lg:col-span-7",
+  "lg:col-span-5",
+  "lg:col-span-7",
+];
 
 export function ProjectsView() {
   const { locale, t } = useLanguage();
@@ -24,14 +33,14 @@ export function ProjectsView() {
           <SectionLabel>{ui.projects.kicker}</SectionLabel>
           <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <h1 className="text-balance text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.02] tracking-[-0.055em]">
+              <h1 className="text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl lg:text-6xl">
                 {ui.projects.title}
               </h1>
-              <p className="mt-4 max-w-2xl text-pretty text-[0.98rem] leading-relaxed text-muted">
+              <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted">
                 {ui.projects.intro}
               </p>
             </div>
-            <p className="shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">
+            <p className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-muted">
               {String(projects.length).padStart(2, "0")} {ui.projects.count}
             </p>
           </div>
@@ -39,7 +48,7 @@ export function ProjectsView() {
       </section>
 
       <section className="container-x py-14 sm:py-20">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {projects.map((project, index) => {
             const copy = t.projects[project.id] ?? {
               tagline: project.tagline,
@@ -48,7 +57,11 @@ export function ProjectsView() {
               status: project.status,
             };
             return (
-              <Reveal key={project.id} delay={index * 0.035}>
+              <Reveal
+                key={project.id}
+                delay={index * 0.035}
+                className={projectLayout[index] ?? "lg:col-span-6"}
+              >
                 <ProjectCard project={project} copy={copy} ui={ui} />
               </Reveal>
             );
@@ -65,10 +78,10 @@ export function ProjectsView() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <SectionLabel>{ui.projects.experiments}</SectionLabel>
-                <h2 className="mt-3 text-[clamp(1.8rem,3.4vw,2.5rem)] font-medium tracking-[-0.04em]">
+                <h2 className="mt-3 text-3xl font-medium tracking-tighter sm:text-4xl">
                   {ui.projects.experiments}
                 </h2>
-                <p className="mt-2 max-w-xl text-pretty text-[0.9rem] leading-relaxed text-muted">
+                <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
                   {ui.projects.experimentsIntro}
                 </p>
               </div>
@@ -91,7 +104,7 @@ export function ProjectsView() {
                       className="group grid gap-3 border-b border-line py-5 transition-colors hover:bg-card sm:grid-cols-[minmax(0,11rem)_1fr_auto] sm:items-start sm:gap-8"
                     >
                       <div>
-                        <h3 className="text-[1rem] font-medium tracking-[-0.02em] transition-colors group-hover:text-accent">
+                        <h3 className="text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
                           {experiment.name}
                         </h3>
                         <div className="mt-2">
@@ -100,7 +113,7 @@ export function ProjectsView() {
                       </div>
 
                       <div className="min-w-0">
-                        <p className="text-pretty text-[0.86rem] leading-relaxed text-muted">
+                        <p className="text-pretty text-sm leading-relaxed text-muted">
                           {copy.description}
                         </p>
                         <ul className="mt-2.5 flex flex-wrap gap-1.5">

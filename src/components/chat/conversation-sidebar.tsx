@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, Plus, Trash2, X } from "lucide-react";
+import { ChatCircle, Plus, Trash, X } from "@phosphor-icons/react";
 import type { UiCopy } from "@/lib/ui-copy";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +43,7 @@ export function ConversationSidebar({
     if (items.length === 0) return null;
     return (
       <div>
-        <h3 className="px-2 pb-1.5 pt-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted/70">
+        <h3 className="px-2 pb-1.5 pt-4 font-mono text-xs uppercase tracking-[0.14em] text-muted/70">
           {title}
         </h3>
         <ul className="space-y-0.5">
@@ -56,13 +56,13 @@ export function ConversationSidebar({
                   onClick={() => onSelect(conversation.id)}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-lg py-2 pl-2 pr-8 text-left text-[0.8rem] transition-colors",
+                    "flex w-full items-center gap-2 rounded-lg py-2 pl-2 pr-8 text-left text-sm transition-colors",
                     active
                       ? "bg-raise text-ink"
                       : "text-muted hover:bg-raise/60 hover:text-ink",
                   )}
                 >
-                  <MessageSquare
+                  <ChatCircle
                     className="size-3.5 shrink-0 opacity-70"
                     aria-hidden="true"
                   />
@@ -74,7 +74,7 @@ export function ConversationSidebar({
                   aria-label={`${ui.ask.deleteChat}: ${conversation.title}`}
                   className="absolute right-1 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded text-muted opacity-0 transition-opacity hover:bg-paper hover:text-ink focus-visible:opacity-100 group-hover/item:opacity-100"
                 >
-                  <Trash2 className="size-3.5" aria-hidden="true" />
+                  <Trash className="size-3.5" aria-hidden="true" />
                 </button>
               </li>
             );
@@ -90,7 +90,7 @@ export function ConversationSidebar({
         <button
           type="button"
           onClick={onNew}
-          className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-paper text-[0.8rem] font-medium text-ink transition-colors hover:bg-raise"
+          className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-paper text-sm font-medium text-ink transition-colors hover:bg-raise"
         >
           <Plus className="size-3.5" aria-hidden="true" />
           {ui.ask.newChat}
@@ -109,7 +109,7 @@ export function ConversationSidebar({
 
       <div className="flex-1 overflow-y-auto px-2 pb-3">
         {conversations.length === 0 ? (
-          <p className="px-2 py-6 text-[0.78rem] leading-relaxed text-muted">
+          <p className="px-2 py-6 text-sm leading-relaxed text-muted">
             {ui.ask.noHistory}
           </p>
         ) : (
@@ -125,9 +125,9 @@ export function ConversationSidebar({
           type="button"
           onClick={onClear}
           disabled={conversations.length === 0}
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[0.72rem] text-muted transition-colors hover:bg-raise hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-muted transition-colors hover:bg-raise hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <Trash2 className="size-3" aria-hidden="true" />
+          <Trash className="size-3" aria-hidden="true" />
           {ui.ask.clearHistory}
         </button>
       </div>

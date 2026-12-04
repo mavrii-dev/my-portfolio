@@ -10,7 +10,7 @@ export function TechTag({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border border-line bg-raise/60 px-2 py-1 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-muted",
+        "inline-flex items-center rounded-md border border-line bg-raise/60 px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] text-muted",
         className,
       )}
     >
@@ -30,7 +30,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-muted",
+        "inline-flex items-center gap-1.5 rounded-md border border-line bg-card px-2.5 py-1 font-mono text-xs uppercase tracking-[0.08em] text-muted",
         className,
       )}
     >
@@ -56,7 +56,7 @@ export function SectionLabel({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted",
+        "inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-muted",
         className,
       )}
     >

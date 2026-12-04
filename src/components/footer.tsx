@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/logo";
 import { SocialLinks } from "@/components/social-links";
@@ -20,7 +20,7 @@ export function Footer() {
             <Link href="/" aria-label="Mavrii — home" className="inline-flex">
               <Logo />
             </Link>
-            <p className="mt-4 text-[0.85rem] leading-relaxed text-muted">
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               {ui.footer.description}
             </p>
           </div>
@@ -101,7 +101,7 @@ export function Footer() {
 
           <div>
             <h2 className="label text-muted">{ui.footer.ask}</h2>
-            <p className="mt-4 max-w-[15rem] text-[0.82rem] leading-relaxed text-muted">
+            <p className="mt-4 max-w-[15rem] text-sm leading-relaxed text-muted">
               {ui.ask.emptyBody}
             </p>
             <SocialLinks className="mt-4" />
@@ -112,7 +112,7 @@ export function Footer() {
           <p>
             © 2026 {ui.footer.rights}
           </p>
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em]">
+          <p className="font-mono text-xs uppercase tracking-[0.12em]">
             {ui.footer.status}
           </p>
           <a href="#top" className="link-underline w-fit hover:text-ink">

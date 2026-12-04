@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { GitHubIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { ProjectCard } from "@/components/project-card";
@@ -10,6 +10,14 @@ import { Reveal } from "@/components/reveal";
 import { SectionLabel, TechTag } from "@/components/ui";
 import { projects } from "@/data/projects";
 import { getUiCopy } from "@/lib/ui-copy";
+
+const layout = [
+  "lg:col-span-7",
+  "lg:col-span-5",
+  "lg:col-span-5",
+  "lg:col-span-7",
+  "lg:col-span-12",
+];
 
 export function Work() {
   const { locale, t } = useLanguage();
@@ -30,20 +38,20 @@ export function Work() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <SectionLabel>{ui.home.featured}</SectionLabel>
-              <h2 className="mt-4 text-balance text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.04] tracking-[-0.045em]">
+              <h2 className="mt-4 text-balance text-3xl font-medium leading-tight tracking-tighter sm:text-4xl lg:text-5xl">
                 {ui.home.featuredTitle}
               </h2>
-              <p className="mt-3 max-w-xl text-pretty text-[0.95rem] leading-relaxed text-muted">
+              <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
                 {ui.home.featuredIntro}
               </p>
             </div>
             <Link
               href="/projects"
-              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-muted transition-colors duration-300 hover:text-ink"
             >
               {ui.common.allProjects}
               <ArrowRight
-                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>
@@ -51,22 +59,22 @@ export function Work() {
         </Reveal>
 
         <Reveal className="mt-10" delay={0.04}>
-          <article className="group grid overflow-hidden rounded-xl border border-line bg-card transition-colors hover:border-muted/40 lg:grid-cols-[1.05fr_0.95fr]">
+          <article className="group grid overflow-hidden rounded-xl border border-line bg-card transition-colors duration-300 hover:border-muted/40 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="flex flex-col p-6 sm:p-8 lg:p-10">
               <div className="flex items-center gap-3">
-                <span className="rounded-md border border-accent/30 bg-accent-soft px-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-accent">
+                <span className="rounded-md border border-accent/30 bg-accent-soft px-2 py-1 font-mono text-xs uppercase tracking-[0.12em] text-accent">
                   {ui.projects.featured}
                 </span>
-                <span className="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-muted">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
                   {copy.status}
                 </span>
               </div>
 
-              <h3 className="mt-5 text-[clamp(2rem,4vw,2.9rem)] font-medium tracking-[-0.045em]">
+              <h3 className="mt-5 text-3xl font-medium tracking-tighter sm:text-4xl">
                 {featured.name}
               </h3>
-              <p className="mt-2 text-[1.02rem] text-muted">{copy.tagline}</p>
-              <p className="mt-5 max-w-xl text-pretty text-[0.92rem] leading-relaxed text-ink/80">
+              <p className="mt-2 text-base text-muted">{copy.tagline}</p>
+              <p className="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-ink/80">
                 {copy.description}
               </p>
 
@@ -74,7 +82,7 @@ export function Work() {
                 {copy.bullets.slice(0, 2).map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex gap-2.5 text-[0.84rem] leading-relaxed text-muted"
+                    className="flex gap-2.5 text-sm leading-relaxed text-muted"
                   >
                     <span
                       className="mt-[0.55em] size-1 shrink-0 rounded-full bg-accent"
@@ -96,11 +104,11 @@ export function Work() {
               <div className="mt-auto flex flex-wrap items-center gap-5 border-t border-line pt-6">
                 <Link
                   href={`/projects/${featured.id}`}
-                  className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
+                  className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors duration-300 hover:text-accent"
                 >
                   {ui.common.viewProject}
                   <ArrowRight
-                    className="size-4 transition-transform duration-200 group-hover/link:translate-x-0.5"
+                    className="size-4 transition-transform duration-300 group-hover/link:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </Link>
@@ -108,11 +116,11 @@ export function Work() {
                   href={featured.repo}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-300 hover:text-ink"
                 >
-                  <GitHubIcon className="size-3.5" aria-hidden="true" />
+                  <GitHubIcon className="size-4" aria-hidden="true" />
                   {ui.common.repository}
-                  <ArrowUpRight className="size-3" aria-hidden="true" />
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -122,16 +130,13 @@ export function Work() {
                 className="grid-lines-fine pointer-events-none absolute inset-0 opacity-60"
                 aria-hidden="true"
               />
-              <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(560px_circle_at_50%_30%,var(--accent-soft),transparent_65%)]"
-                aria-hidden="true"
-              />
+              <div className="grain" aria-hidden="true" />
               <ProjectVisual
                 id={featured.visual}
                 className="absolute inset-0 h-full w-full p-6 text-ink/60 transition-transform duration-700 group-hover:scale-[1.02] sm:p-10"
               />
               <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-lg border border-line bg-card/80 px-3 py-2 backdrop-blur-sm">
-                <span className="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted">
                   {featured.evidence}
                 </span>
                 <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
@@ -140,7 +145,7 @@ export function Work() {
           </article>
         </Reveal>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {rest.map((project, index) => {
             const projectCopy = t.projects[project.id] ?? {
               tagline: project.tagline,
@@ -148,9 +153,19 @@ export function Work() {
               bullets: project.bullets,
               status: project.status,
             };
+            const span = layout[index] ?? "lg:col-span-6";
             return (
-              <Reveal key={project.id} delay={index * 0.04}>
-                <ProjectCard project={project} copy={projectCopy} ui={ui} />
+              <Reveal
+                key={project.id}
+                delay={index * 0.04}
+                className={span}
+              >
+                <ProjectCard
+                  project={project}
+                  copy={projectCopy}
+                  ui={ui}
+                  wide={span === "lg:col-span-12"}
+                />
               </Reveal>
             );
           })}

@@ -17,10 +17,10 @@ export function Stack() {
       <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <SectionLabel>{ui.home.interests}</SectionLabel>
-          <h2 className="mt-4 max-w-md text-balance text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] tracking-[-0.045em]">
+          <h2 className="mt-4 max-w-md text-balance text-3xl font-medium leading-tight tracking-tighter sm:text-4xl lg:text-5xl">
             {ui.home.interestsTitle}
           </h2>
-          <p className="mt-4 max-w-md text-pretty text-[0.95rem] leading-relaxed text-muted">
+          <p className="mt-4 max-w-md text-pretty text-sm leading-relaxed sm:text-base text-muted">
             {ui.home.interestsIntro}
           </p>
         </Reveal>
@@ -32,10 +32,10 @@ export function Stack() {
               delay={groupIndex * 0.04}
               className="bg-card p-5 sm:p-6"
             >
-              <h3 className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-accent">
+              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
                 {group.label}
               </h3>
-              <ul className="mt-3 space-y-1.5 text-[0.9rem] leading-relaxed text-ink/85">
+              <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-ink/85">
                 {group.items.map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <span

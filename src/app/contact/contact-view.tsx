@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Envelope, Sparkle } from "@phosphor-icons/react";
 import { CopyEmail } from "@/components/copy-email";
 import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
@@ -34,7 +34,7 @@ export function ContactView() {
       href: `mailto:${site.email}`,
       label: ui.common.email,
       detail: site.email,
-      icon: Mail,
+      icon: Envelope,
       external: false,
     },
   ];
@@ -46,19 +46,19 @@ export function ContactView() {
           className="grid-lines mask-fade-b pointer-events-none absolute inset-0 opacity-60"
           aria-hidden="true"
         />
-        <div className="hero-glow" aria-hidden="true" />
+        <div className="grain" aria-hidden="true" />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <Reveal>
             <SectionLabel>{ui.contact.kicker}</SectionLabel>
-            <h1 className="mt-5 max-w-3xl text-balance text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.02] tracking-[-0.055em]">
+            <h1 className="mt-5 max-w-3xl text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl lg:text-6xl">
               {ui.contact.title}
             </h1>
-            <p className="mt-5 max-w-2xl text-pretty text-[1rem] leading-relaxed text-muted">
+            <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted">
               {ui.contact.intro}
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5">
+            <span className="mt-6 inline-flex items-center gap-2 rounded-md border border-line bg-card px-3 py-1.5">
               <span className="pulse-dot size-1.5 rounded-full bg-accent text-accent" />
-              <span className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                 {ui.contact.availability}
               </span>
             </span>
@@ -70,25 +70,25 @@ export function ContactView() {
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <div className="rounded-xl border border-line bg-card p-6 sm:p-8">
-              <span className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-accent">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
                 {ui.common.email}
               </span>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-3 block break-all text-[clamp(1.3rem,3.4vw,2rem)] font-medium tracking-[-0.035em] transition-colors hover:text-accent"
+                className="mt-3 block break-all text-2xl font-medium tracking-tight sm:text-3xl lg:text-4xl transition-colors hover:text-accent"
               >
                 {site.email}
               </a>
-              <p className="mt-3 text-[0.88rem] leading-relaxed text-muted">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 {ui.contact.note}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${site.email}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-base font-semibold text-paper transition-[opacity,transform] duration-300 hover:opacity-85 active:scale-[0.98]"
                 >
                   {ui.contact.emailCta}
-                  <Mail
+                  <Envelope
                     className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
@@ -100,14 +100,14 @@ export function ContactView() {
 
           <Reveal delay={0.05}>
             <div className="rounded-xl border border-line bg-card p-6 sm:p-8">
-              <h2 className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-muted">
+              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
                 {ui.contact.collaborations}
               </h2>
               <ul className="mt-4 space-y-3">
                 {ui.contact.collaborationItems.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-ink/85"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/85"
                   >
                     <span
                       className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"
@@ -119,9 +119,9 @@ export function ContactView() {
               </ul>
               <Link
                 href="/ask"
-                className="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
+                className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors duration-300 hover:text-accent"
               >
-                <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
+                <Sparkle className="size-3.5 text-accent" aria-hidden="true" />
                 {ui.nav.ask}
                 <ArrowRight
                   className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -133,7 +133,7 @@ export function ContactView() {
         </div>
 
         <div className="mt-12">
-          <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+          <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
             {ui.contact.channels}
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -150,7 +150,7 @@ export function ContactView() {
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1 text-[0.88rem] font-medium">
+                    <span className="flex items-center gap-1 text-sm font-semibold">
                       {label}
                       {external ? (
                         <ArrowUpRight
@@ -159,7 +159,7 @@ export function ContactView() {
                         />
                       ) : null}
                     </span>
-                    <span className="mt-0.5 block truncate font-mono text-[0.66rem] text-muted">
+                    <span className="mt-0.5 block truncate font-mono text-xs text-muted">
                       {detail}
                     </span>
                   </span>

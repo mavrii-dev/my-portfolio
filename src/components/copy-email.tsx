@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/language-provider";
 import { getUiCopy } from "@/lib/ui-copy";
 
@@ -33,7 +33,7 @@ export function CopyEmail({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-live="polite"
-      className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-raise"
+      className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-raise active:scale-[0.98]"
     >
       {copied ? (
         <Check className="size-4 text-accent" aria-hidden="true" />

@@ -11,12 +11,12 @@ import {
 import {
   ArrowUp,
   FileText,
-  Layers,
-  PanelLeft,
-  RotateCcw,
-  Sparkles,
+  Stack,
+  SidebarSimple,
+  ArrowCounterClockwise,
+  Sparkle,
   Square,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import { ChatMarkdown } from "@/components/chat-markdown";
 import {
   ConversationSidebar,
@@ -146,7 +146,7 @@ function AssistantMark({ className }: { className?: string }) {
         className,
       )}
     >
-      <Sparkles className="size-3.5" />
+      <Sparkle className="size-3.5" />
     </span>
   );
 }
@@ -570,16 +570,16 @@ export function ChatWorkspace() {
             aria-label={ui.ask.sidebarOpen}
             className="grid size-8 place-items-center rounded-md border border-line text-muted transition-colors hover:bg-raise hover:text-ink lg:hidden"
           >
-            <PanelLeft className="size-4" aria-hidden="true" />
+            <SidebarSimple className="size-4" aria-hidden="true" />
           </button>
 
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             <AssistantMark className="hidden sm:grid" />
             <div className="min-w-0">
-              <h1 className="truncate text-[0.86rem] font-medium">
+              <h1 className="truncate text-sm font-medium">
                 {active?.title || "Ask Mavrii"}
               </h1>
-              <p className="flex items-center gap-1.5 text-[0.66rem] text-muted">
+              <p className="flex items-center gap-1.5 text-xs text-muted">
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -596,17 +596,17 @@ export function ChatWorkspace() {
             </div>
           </div>
 
-          <span className="hidden items-center gap-1.5 rounded-full border border-line bg-card px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted sm:inline-flex">
-            <Layers className="size-3" aria-hidden="true" />
+          <span className="hidden items-center gap-1.5 rounded-md border border-line bg-card px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-muted sm:inline-flex">
+            <Stack className="size-3" aria-hidden="true" />
             {ui.ask.modelLabel}
           </span>
 
           <button
             type="button"
             onClick={newConversation}
-            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 text-[0.72rem] font-medium text-muted transition-colors hover:bg-raise hover:text-ink lg:hidden"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 text-xs font-medium text-muted transition-colors hover:bg-raise hover:text-ink lg:hidden"
           >
-            <RotateCcw className="size-3" aria-hidden="true" />
+            <ArrowCounterClockwise className="size-3" aria-hidden="true" />
             {ui.ask.newChat}
           </button>
         </div>
@@ -619,12 +619,12 @@ export function ChatWorkspace() {
             <div className="mx-auto flex min-h-full max-w-3xl flex-col justify-center px-5 py-12 sm:px-8">
               <div className="animate-fade-up">
                 <span className="grid size-11 place-items-center rounded-xl border border-line bg-card">
-                  <Sparkles className="size-5 text-accent" aria-hidden="true" />
+                  <Sparkle className="size-5 text-accent" aria-hidden="true" />
                 </span>
-                <h2 className="mt-5 text-balance text-[clamp(1.7rem,3.4vw,2.3rem)] font-medium tracking-[-0.035em]">
+                <h2 className="mt-5 text-balance text-3xl font-medium tracking-tighter sm:text-4xl">
                   {ui.ask.emptyTitle}
                 </h2>
-                <p className="mt-3 max-w-xl text-pretty text-[0.92rem] leading-relaxed text-muted">
+                <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted">
                   {ui.ask.emptyBody}
                 </p>
 
@@ -634,7 +634,7 @@ export function ChatWorkspace() {
                       key={suggestion}
                       type="button"
                       onClick={() => void send(suggestion)}
-                      className="group flex items-center justify-between gap-3 rounded-lg border border-line bg-card px-4 py-3 text-left text-[0.84rem] leading-relaxed text-ink/85 transition-colors hover:border-muted/40 hover:bg-raise/40"
+                      className="group flex items-center justify-between gap-3 rounded-lg border border-line bg-card px-4 py-3 text-left text-sm leading-relaxed text-ink/85 transition-colors hover:border-muted/40 hover:bg-raise/40"
                     >
                       <span>{suggestion}</span>
                       <ArrowUp
@@ -663,7 +663,7 @@ export function ChatWorkspace() {
                       )}
                     >
                       <div className="max-w-[85%] rounded-xl rounded-br-sm bg-raise px-4 py-3">
-                        <p className="whitespace-pre-wrap break-words text-[0.9rem] leading-relaxed text-ink">
+                        <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-ink">
                           {message.content}
                         </p>
                       </div>
@@ -691,7 +691,7 @@ export function ChatWorkspace() {
                         </div>
                       ) : (
                         <div className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5">
-                          <span className="text-[0.8rem] text-muted">
+                          <span className="text-sm text-muted">
                             {ui.ask.thinking}
                           </span>
                           <TypingDots label={ui.ask.thinking} />
@@ -700,13 +700,13 @@ export function ChatWorkspace() {
 
                       {message.sources && message.sources.length > 0 ? (
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                          <span className="font-mono text-[0.56rem] uppercase tracking-[0.1em] text-muted/70">
+                          <span className="font-mono text-xs uppercase tracking-[0.1em] text-muted/70">
                             {ui.ask.sources}
                           </span>
                           {message.sources.map((source) => (
                             <span
                               key={`${source.source}-${source.heading}`}
-                              className="inline-flex items-center gap-1 rounded border border-line bg-raise/50 px-1.5 py-0.5 font-mono text-[0.58rem] text-muted"
+                              className="inline-flex items-center gap-1 rounded border border-line bg-raise/50 px-1.5 py-0.5 font-mono text-xs text-muted"
                               title={`${source.source} — ${source.heading}`}
                             >
                               <FileText className="size-2.5" aria-hidden="true" />
@@ -739,10 +739,10 @@ export function ChatWorkspace() {
                 placeholder={t.chat.placeholder}
                 aria-label={t.chat.placeholder}
                 enterKeyHint="send"
-                className="max-h-[168px] min-h-[38px] w-full resize-none bg-transparent px-2.5 py-1.5 text-[0.9rem] leading-relaxed text-ink outline-none placeholder:text-muted/70"
+                className="max-h-[168px] min-h-[38px] w-full resize-none bg-transparent px-2.5 py-1.5 text-sm leading-relaxed text-ink outline-none placeholder:text-muted/70"
               />
               <div className="flex items-center justify-between gap-2 px-1 pb-0.5 pt-1">
-                <span className="hidden text-[0.62rem] text-muted/70 sm:inline">
+                <span className="hidden text-xs text-muted/70 sm:inline">
                   {ui.ask.inputHint}
                 </span>
                 <span className="sm:hidden" />
@@ -752,7 +752,7 @@ export function ChatWorkspace() {
                     onClick={stop}
                     aria-label={t.chat.stop}
                     title={t.chat.stop}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-[0.75rem] font-medium text-ink transition-colors hover:bg-raise"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-xs font-medium text-ink transition-colors hover:bg-raise"
                   >
                     <Square className="size-3 fill-current" aria-hidden="true" />
                     {t.chat.stop}
@@ -770,7 +770,7 @@ export function ChatWorkspace() {
                 )}
               </div>
             </div>
-            <p className="mt-2 px-1 text-[0.62rem] leading-relaxed text-muted/75">
+            <p className="mt-2 px-1 text-xs leading-relaxed text-muted/75">
               {ui.ask.disclaimer}
             </p>
           </form>

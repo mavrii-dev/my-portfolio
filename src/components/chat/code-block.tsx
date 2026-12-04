@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@phosphor-icons/react";
 
 const KEYWORDS = new Set(
   [
@@ -138,14 +138,14 @@ export function CodeBlock({
   return (
     <div className="code-shell my-3">
       <div className="flex items-center justify-between border-b border-[color:var(--code-line)] px-3 py-1.5">
-        <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-[color:var(--code-comment)]">
+        <span className="font-mono text-xs uppercase tracking-[0.1em] text-[color:var(--code-comment)]">
           {language || "code"}
         </span>
         <button
           type="button"
           onClick={copy}
           aria-label="Copy code"
-          className="inline-flex items-center gap-1 rounded px-1.5 py-1 font-mono text-[0.58rem] text-[color:var(--code-comment)] transition-colors hover:bg-white/5 hover:text-[color:var(--code-text)]"
+          className="inline-flex items-center gap-1 rounded px-1.5 py-1 font-mono text-xs text-[color:var(--code-comment)] transition-colors hover:bg-white/5 hover:text-[color:var(--code-text)]"
         >
           {copied ? (
             <Check className="size-3" aria-hidden="true" />

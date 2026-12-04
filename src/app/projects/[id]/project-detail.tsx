@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { GitHubIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { ProjectVisual } from "@/components/project-visual";
@@ -36,7 +36,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <div className="container-x pt-8">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-1.5 text-[0.82rem] text-muted transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors duration-300 hover:text-ink"
           >
             <ArrowLeft
               className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -55,10 +55,10 @@ export function ProjectDetail({ project }: { project: Project }) {
               <StatusBadge status={copy.status} />
             </div>
 
-            <h1 className="mt-5 text-balance text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.02] tracking-[-0.055em]">
+            <h1 className="mt-5 text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl lg:text-6xl">
               {project.name}
             </h1>
-            <p className="mt-3 text-pretty text-[1.05rem] leading-relaxed text-muted">
+            <p className="mt-3 text-pretty text-base leading-relaxed text-muted sm:text-lg">
               {copy.tagline}
             </p>
 
@@ -67,7 +67,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 href={project.repo}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[0.82rem] font-medium text-paper transition-opacity hover:opacity-85"
+                className="group inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-[opacity,transform] duration-300 hover:opacity-85 active:scale-[0.98]"
               >
                 <GitHubIcon className="size-3.5" aria-hidden="true" />
                 {ui.common.repository}
@@ -81,7 +81,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   href={project.demo}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-[0.82rem] font-medium text-ink transition-colors hover:bg-raise"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-raise active:scale-[0.98]"
                 >
                   {ui.common.liveDemo}
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_circle_at_50%_35%,var(--accent-soft),transparent_68%)]"
+                className="pointer-events-none absolute inset-0 grain"
                 aria-hidden="true"
               />
               <ProjectVisual
@@ -110,21 +110,21 @@ export function ProjectDetail({ project }: { project: Project }) {
 
         <div className="container-x grid gap-10 border-t border-line py-12 lg:grid-cols-[1fr_20rem] lg:gap-16 lg:py-16">
           <div>
-            <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
               {ui.detail.overview}
             </h2>
-            <p className="mt-4 max-w-2xl text-pretty text-[1.05rem] leading-[1.75] text-ink/85">
+            <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-ink/85">
               {copy.description}
             </p>
 
-            <h2 className="mt-10 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">
+            <h2 className="mt-10 font-mono text-xs uppercase tracking-[0.14em] text-muted">
               {ui.detail.highlights}
             </h2>
             <ul className="mt-4 space-y-3">
               {copy.bullets.map((bullet) => (
                 <li
                   key={bullet}
-                  className="flex gap-3 text-[0.92rem] leading-relaxed text-ink/80"
+                  className="flex gap-3 text-sm leading-relaxed text-ink/80"
                 >
                   <span
                     className="mt-[0.62em] size-1.5 shrink-0 rounded-full bg-accent"
@@ -138,7 +138,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
           <aside className="space-y-6">
             <div className="rounded-xl border border-line bg-card p-5">
-              <h2 className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted">
+              <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                 {ui.detail.stack}
               </h2>
               <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -151,16 +151,16 @@ export function ProjectDetail({ project }: { project: Project }) {
             </div>
 
             <div className="rounded-xl border border-line bg-card p-5">
-              <h2 className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted">
+              <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                 {ui.detail.evidence}
               </h2>
-              <p className="mt-3 font-mono text-[0.74rem] leading-relaxed text-ink">
+              <p className="mt-3 font-mono text-xs leading-relaxed text-ink">
                 {project.evidence}
               </p>
             </div>
 
             <div className="rounded-xl border border-line bg-card p-5">
-              <h2 className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted">
+              <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                 {ui.detail.links}
               </h2>
               <ul className="mt-3 space-y-2.5 text-sm">
@@ -199,15 +199,15 @@ export function ProjectDetail({ project }: { project: Project }) {
             className="group container-x flex items-center justify-between gap-6 py-8"
           >
             <div>
-              <span className="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                 {ui.detail.next}
               </span>
-              <p className="mt-2 text-xl font-medium tracking-[-0.03em] transition-colors group-hover:text-accent">
+              <p className="mt-2 text-xl font-medium tracking-tight transition-colors duration-300 group-hover:text-accent">
                 {next.name}
               </p>
-              <p className="mt-1 text-[0.84rem] text-muted">{nextCopy.tagline}</p>
+              <p className="mt-1 text-sm text-muted">{nextCopy.tagline}</p>
             </div>
-            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-card text-muted transition-colors group-hover:border-accent/40 group-hover:text-accent">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-card text-muted transition-colors duration-300 group-hover:border-accent/40 group-hover:text-accent">
               <ArrowRight
                 className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
