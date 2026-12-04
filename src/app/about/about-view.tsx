@@ -15,10 +15,6 @@ export function AboutView() {
   return (
     <SiteFrame>
       <section className="relative overflow-hidden border-b border-line">
-        <div
-          className="grid-lines mask-fade-b pointer-events-none absolute inset-0 opacity-60"
-          aria-hidden="true"
-        />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
             <Reveal>

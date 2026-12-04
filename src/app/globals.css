@@ -30,7 +30,6 @@
   --accent-soft: rgba(64, 102, 191, 0.08);
   --hero-from: #000000;
   --hero-to: #666666;
-  --grid: rgba(18, 18, 18, 0.045);
   --selection: rgba(64, 102, 191, 0.16);
   --code-surface: #0d0f13;
   --code-line: #23262d;
@@ -55,7 +54,6 @@
   --accent-soft: rgba(122, 149, 214, 0.12);
   --hero-from: #ffffff;
   --hero-to: #9b9b9b;
-  --grid: rgba(255, 255, 255, 0.035);
   --selection: rgba(122, 149, 214, 0.28);
   --code-surface: #0b0d11;
   --code-line: #20242c;
@@ -188,42 +186,6 @@ body {
   transform-origin: left;
 }
 
-.grid-lines {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.grid-lines-fine {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.mask-fade-x {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-}
-
-.mask-fade-b {
-  -webkit-mask-image: linear-gradient(to bottom, black 42%, transparent);
-  mask-image: linear-gradient(to bottom, black 42%, transparent);
-}
-
 .text-gradient {
   background-image: linear-gradient(
     to right,
@@ -243,6 +205,24 @@ body {
   opacity: 0.5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
   mix-blend-mode: soft-light;
+}
+
+.orbit-spin-slow {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: orbit-spin 90s linear infinite;
+}
+
+.orbit-spin-rev {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: orbit-spin 70s linear infinite reverse;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .pulse-dot {

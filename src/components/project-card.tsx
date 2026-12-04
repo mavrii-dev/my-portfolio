@@ -37,10 +37,7 @@ export function ProjectCard({
         )}
         aria-label={`${ui.common.viewProject}: ${project.name}`}
       >
-        <div
-          className="grid-lines-fine pointer-events-none absolute inset-0 opacity-60"
-          aria-hidden="true"
-        />
+        <div className="grain" aria-hidden="true" />
         <span className="label absolute left-4 top-4 text-muted">
           {project.index}
         </span>

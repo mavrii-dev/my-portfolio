@@ -126,10 +126,6 @@ export function Work() {
             </div>
 
             <div className="relative min-h-[280px] overflow-hidden border-t border-line bg-raise/30 lg:border-l lg:border-t-0">
-              <div
-                className="grid-lines-fine pointer-events-none absolute inset-0 opacity-60"
-                aria-hidden="true"
-              />
               <div className="grain" aria-hidden="true" />
               <ProjectVisual
                 id={featured.visual}

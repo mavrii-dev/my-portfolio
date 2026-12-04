@@ -42,10 +42,6 @@ export function ContactView() {
   return (
     <SiteFrame>
       <section className="relative overflow-hidden border-b border-line">
-        <div
-          className="grid-lines mask-fade-b pointer-events-none absolute inset-0 opacity-60"
-          aria-hidden="true"
-        />
         <div className="grain" aria-hidden="true" />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <Reveal>

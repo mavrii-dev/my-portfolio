@@ -25,10 +25,6 @@ export function ProjectsView() {
   return (
     <SiteFrame>
       <section className="relative overflow-hidden border-b border-line">
-        <div
-          className="grid-lines mask-fade-b pointer-events-none absolute inset-0 opacity-60"
-          aria-hidden="true"
-        />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <SectionLabel>{ui.projects.kicker}</SectionLabel>
           <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

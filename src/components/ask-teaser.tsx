@@ -52,10 +52,6 @@ export function AskTeaser() {
             </div>
 
             <div className="relative overflow-hidden border-t border-line bg-raise/30 p-4 sm:p-6 lg:border-l lg:border-t-0 lg:p-8">
-              <div
-                className="grid-lines-fine pointer-events-none absolute inset-0 opacity-50"
-                aria-hidden="true"
-              />
               <div className="grain" aria-hidden="true" />
 
               <div className="relative mx-auto max-w-md overflow-hidden rounded-xl border border-line bg-card">

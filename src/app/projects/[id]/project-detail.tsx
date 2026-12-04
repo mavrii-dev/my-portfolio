@@ -93,10 +93,6 @@ export function ProjectDetail({ project }: { project: Project }) {
           <Reveal delay={0.05}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-raise/30">
               <div
-                className="grid-lines-fine pointer-events-none absolute inset-0 opacity-60"
-                aria-hidden="true"
-              />
-              <div
                 className="pointer-events-none absolute inset-0 grain"
                 aria-hidden="true"
               />
