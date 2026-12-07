@@ -27,7 +27,7 @@ export function BackToTop() {
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           whileHover={reduce ? undefined : { y: -2 }}
           whileTap={reduce ? undefined : { scale: 0.94 }}
-          className="fixed bottom-[4.75rem] right-5 z-40 grid size-10 place-items-center rounded-lg border border-line bg-card/90 text-ink shadow-lg shadow-black/20 backdrop-blur-md transition-colors hover:border-muted/50 hover:bg-raise sm:bottom-[5.25rem] sm:right-6"
+          className="fixed bottom-[4.75rem] right-5 z-40 hidden size-10 place-items-center rounded-lg border border-line bg-card/90 text-ink shadow-lg shadow-black/20 backdrop-blur-md transition-colors hover:border-muted/50 hover:bg-raise sm:bottom-[5.25rem] sm:right-6 sm:grid"
         >
           <ArrowUp className="size-4" aria-hidden="true" />
         </motion.a>

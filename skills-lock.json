@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "generative-media-director": {
+      "commit": "063088df619d972999b31c4f1ab3f7f4d98763bc",
+      "computedHash": "14bbd12b0a11ae50173b64d851df1bbb45e1fe2a204d0dea142afbec9a91c2e5",
+      "skillPath": "skills/generative-media-director/SKILL.md",
+      "source": "frankxai/awesome-motion-design-agent-skills",
+      "sourceType": "github"
+    },
+    "motion-director": {
+      "commit": "063088df619d972999b31c4f1ab3f7f4d98763bc",
+      "computedHash": "f86ffb5d7f090428f2c224bb0c69a28758fe1c5fe90de6e37f07df8817ee9687",
+      "skillPath": "skills/motion-director/SKILL.md",
+      "source": "frankxai/awesome-motion-design-agent-skills",
+      "sourceType": "github"
+    },
+    "remotion-video-agent": {
+      "commit": "063088df619d972999b31c4f1ab3f7f4d98763bc",
+      "computedHash": "abf26f1d904a441f8ecb7194e6d4f3708d6b7048f74f0e600534dfec52a8b39a",
+      "skillPath": "skills/remotion-video-agent/SKILL.md",
+      "source": "frankxai/awesome-motion-design-agent-skills",
+      "sourceType": "github"
+    },
+    "site-motion-excellence-director": {
+      "commit": "063088df619d972999b31c4f1ab3f7f4d98763bc",
+      "computedHash": "0b481a8ebcd9a8911674d73049c782a4dd6e7e0e8af9c0196d068ff8fc0af12c",
+      "skillPath": "skills/site-motion-excellence-director/SKILL.md",
+      "source": "frankxai/awesome-motion-design-agent-skills",
+      "sourceType": "github"
+    },
+    "web-motion-auditor": {
+      "commit": "063088df619d972999b31c4f1ab3f7f4d98763bc",
+      "computedHash": "65d2439e260527cc05002c92735cffaf74d39ca2cf71a5ece677773cfe899d9a",
+      "skillPath": "skills/web-motion-auditor/SKILL.md",
+      "source": "frankxai/awesome-motion-design-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -37,17 +37,19 @@ export function ProjectCard({
         )}
         aria-label={`${ui.common.viewProject}: ${project.name}`}
       >
-        <div className="grain" aria-hidden="true" />
+        <div className="grid-lines-dark absolute inset-0 opacity-70" aria-hidden="true" />
         <span className="label absolute left-4 top-4 text-muted">
           {project.index}
         </span>
         <span className="absolute right-3 top-3">
           <StatusBadge status={copy.status} />
         </span>
-        <ProjectVisual
-          id={project.visual}
-          className="absolute bottom-0 left-0 h-[72%] w-full text-ink/55 transition-transform duration-500 group-hover:scale-[1.03]"
-        />
+        <div className="absolute inset-0 flex items-center justify-center p-6">
+          <ProjectVisual
+            id={project.visual}
+            className="hover-lift h-full w-full max-w-[340px] text-ink/55"
+          />
+        </div>
       </Link>
 
       <div className={cn("flex flex-1 flex-col p-5", wide && "lg:justify-center lg:p-8")}>

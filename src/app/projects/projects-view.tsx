@@ -23,13 +23,14 @@ export function ProjectsView() {
   const ui = getUiCopy(locale);
 
   return (
-    <SiteFrame>
+    <SiteFrame canvas="ambient">
       <section className="relative overflow-hidden border-b border-line">
+        <div className="grid-lines pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <SectionLabel>{ui.projects.kicker}</SectionLabel>
           <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <h1 className="text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl lg:text-6xl">
+              <h1 className="display text-balance text-[clamp(2.1rem,4.4vw,3.5rem)]">
                 {ui.projects.title}
               </h1>
               <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted">
@@ -55,7 +56,7 @@ export function ProjectsView() {
             return (
               <Reveal
                 key={project.id}
-                delay={index * 0.035}
+                delay={Math.min(index, 4) * 0.05}
                 className={projectLayout[index] ?? "lg:col-span-6"}
               >
                 <ProjectCard project={project} copy={copy} ui={ui} />
@@ -74,7 +75,7 @@ export function ProjectsView() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <SectionLabel>{ui.projects.experiments}</SectionLabel>
-                <h2 className="mt-3 text-3xl font-medium tracking-tighter sm:text-4xl">
+                <h2 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.2rem)]">
                   {ui.projects.experiments}
                 </h2>
                 <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
@@ -91,7 +92,7 @@ export function ProjectsView() {
                 status: experiment.status,
               };
               return (
-                <Reveal key={experiment.id} delay={index * 0.025}>
+                <Reveal key={experiment.id} delay={Math.min(index, 5) * 0.04}>
                   <li>
                     <a
                       href={experiment.repo}

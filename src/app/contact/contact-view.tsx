@@ -40,20 +40,20 @@ export function ContactView() {
   ];
 
   return (
-    <SiteFrame>
+    <SiteFrame canvas="ambient">
       <section className="relative overflow-hidden border-b border-line">
-        <div className="grain" aria-hidden="true" />
+        <div className="grid-lines pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <Reveal>
             <SectionLabel>{ui.contact.kicker}</SectionLabel>
-            <h1 className="mt-5 max-w-3xl text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl lg:text-6xl">
+            <h1 className="display mt-5 max-w-3xl text-balance text-[clamp(2.1rem,4.4vw,3.5rem)]">
               {ui.contact.title}
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted">
               {ui.contact.intro}
             </p>
             <span className="mt-6 inline-flex items-center gap-2 rounded-md border border-line bg-card px-3 py-1.5">
-              <span className="pulse-dot size-1.5 rounded-full bg-accent text-accent" />
+              <span className="size-1.5 rounded-full bg-ok" aria-hidden="true" />
               <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                 {ui.contact.availability}
               </span>
@@ -81,7 +81,7 @@ export function ContactView() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${site.email}`}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-base font-semibold text-paper transition-[opacity,transform] duration-300 hover:opacity-85 active:scale-[0.98]"
+                  className="btn-ink"
                 >
                   {ui.contact.emailCta}
                   <Envelope
@@ -115,7 +115,7 @@ export function ContactView() {
               </ul>
               <Link
                 href="/ask"
-                className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors duration-300 hover:text-accent"
+                className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors duration-200 hover:text-accent"
               >
                 <Sparkle className="size-3.5 text-accent" aria-hidden="true" />
                 {ui.nav.ask}

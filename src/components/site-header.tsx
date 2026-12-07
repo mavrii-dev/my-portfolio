@@ -74,10 +74,10 @@ export function SiteHeader() {
         <div className="container-x">
           <div
             className={cn(
-              "flex h-14 items-center justify-between gap-4 rounded-2xl border px-2.5 backdrop-blur-xl transition-colors duration-300 sm:px-3",
+              "flex h-14 items-center justify-between gap-4 rounded-xl border px-2.5 backdrop-blur-xl transition-all duration-200 sm:px-3",
               scrolled || open
-                ? "border-line bg-paper/85"
-                : "border-line/60 bg-paper/60",
+                ? "border-line bg-card/90 shadow-[0_20px_50px_-30px_rgba(6,30,20,0.55)]"
+                : "border-line/70 bg-card/70",
             )}
           >
             <Link
@@ -85,7 +85,7 @@ export function SiteHeader() {
               aria-label="Mavrii — home"
               className="relative z-10 inline-flex rounded-md"
             >
-              <Logo className="transition-opacity duration-300 hover:opacity-75" />
+              <Logo className="transition-opacity duration-200 hover:opacity-75" />
             </Link>
 
             <nav aria-label="Primary" className="hidden md:block">
@@ -96,7 +96,7 @@ export function SiteHeader() {
                       href={link.href}
                       aria-current={isActive(link.href) ? "page" : undefined}
                       className={cn(
-                        "inline-flex rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-300",
+                        "inline-flex rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-200",
                         isActive(link.href)
                           ? "bg-raise text-ink"
                           : "text-muted hover:bg-raise/70 hover:text-ink",
@@ -114,11 +114,11 @@ export function SiteHeader() {
               <LanguageToggle />
               <Link
                 href="/ask"
-                className="group ml-1 hidden items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-paper transition-opacity duration-300 hover:opacity-85 sm:inline-flex"
+                className="group ml-1 hidden items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-paper transition-opacity duration-200 hover:opacity-85 sm:inline-flex"
               >
                 {ui.nav.ask}
                 <ArrowUpRight
-                  className="size-4 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="size-4 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
@@ -129,7 +129,7 @@ export function SiteHeader() {
                 aria-label={open ? ui.header.closeMenu : ui.header.openMenu}
                 aria-expanded={open}
                 aria-controls="mobile-navigation"
-                className="grid size-9 place-items-center rounded-lg border border-line text-ink transition-colors duration-300 hover:bg-raise md:hidden"
+                className="grid size-9 place-items-center rounded-lg border border-line text-ink transition-colors duration-200 hover:bg-raise md:hidden"
               >
                 {open ? (
                   <X className="size-4" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-3 top-[4.75rem] z-40 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-paper shadow-2xl shadow-black/10 md:hidden"
+            className="fixed inset-x-3 top-[4.75rem] z-40 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-card shadow-2xl shadow-black/20 md:hidden"
           >
             <div className="flex min-h-full flex-col px-5 py-6">
               <nav aria-label="Mobile primary" className="flex-1">

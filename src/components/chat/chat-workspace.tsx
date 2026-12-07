@@ -614,6 +614,7 @@ export function ChatWorkspace() {
         <div
           ref={viewportRef}
           className="flex-1 overflow-y-auto overscroll-contain"
+          data-lenis-prevent
         >
           {!hasConversation ? (
             <div className="mx-auto flex min-h-full max-w-3xl flex-col justify-center px-5 py-12 sm:px-8">

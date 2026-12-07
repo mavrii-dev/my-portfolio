@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
+import mascot from "@/assets/mascot.png";
 import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
 import { SiteFrame } from "@/components/site-frame";
@@ -13,13 +15,13 @@ export function AboutView() {
   const ui = getUiCopy(locale);
 
   return (
-    <SiteFrame>
+    <SiteFrame canvas="ambient">
       <section className="relative overflow-hidden border-b border-line">
         <div className="container-x relative py-16 sm:py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
             <Reveal>
               <SectionLabel>{ui.about.kicker}</SectionLabel>
-              <h1 className="mt-5 max-w-2xl text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl lg:text-6xl">
+              <h1 className="display mt-5 max-w-2xl text-balance text-[clamp(2.1rem,4.2vw,3.4rem)]">
                 {ui.about.title}
               </h1>
               <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted">
@@ -62,9 +64,26 @@ export function AboutView() {
 
           <Reveal delay={0.06}>
             <div className="rounded-xl border border-line bg-card p-5 sm:p-6">
-              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-                {ui.about.approach}
-              </h2>
+              <div className="flex items-center gap-3">
+                <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-raise">
+                  <Image
+                    src={mascot}
+                    alt={t.site.mascotAlt}
+                    width={404}
+                    height={352}
+                    className="size-9 object-cover object-top"
+                    priority={false}
+                  />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
+                    {ui.about.approach}
+                  </h2>
+                  <p className="mt-1 font-mono text-[11px] text-muted">
+                    Ali · Mavrii
+                  </p>
+                </div>
+              </div>
               <div className="mt-5 space-y-6">
                 {ui.about.principles.map((principle, index) => (
                   <div key={principle.title} className="flex gap-4">
@@ -91,7 +110,7 @@ export function AboutView() {
         <div className="container-x">
           <Reveal>
             <SectionLabel>{ui.common.stack}</SectionLabel>
-            <h2 className="mt-3 text-3xl font-medium tracking-tighter sm:text-4xl">
+            <h2 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.2rem)]">
               {ui.about.stackTitle}
             </h2>
           </Reveal>
@@ -122,7 +141,7 @@ export function AboutView() {
           <Reveal className="mt-10">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-base font-semibold text-paper transition-[opacity,transform] duration-300 hover:opacity-85 active:scale-[0.98]"
+              className="btn-ink"
             >
               {ui.about.cta}
               <ArrowRight

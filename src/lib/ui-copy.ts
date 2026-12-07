@@ -43,6 +43,69 @@ export type UiCopy = {
     askCta: string;
     askPoints: string[];
   };
+  story: {
+    chapterSky: string;
+    chapterGrove: string;
+    chapterRoots: string;
+    chapterCanopy: string;
+    chapterClearing: string;
+    chapterHorizon: string;
+    growthLead: string;
+    growthAccent: string;
+    growthTail: string;
+    scrollHint: string;
+    workNote: string;
+    rootsNote: string;
+    canopyNote: string;
+    clearingNote: string;
+    horizonTitle: string;
+    horizonBody: string;
+    fieldNote: string;
+  };
+  console: {
+    panelTitle: string;
+    panelFile: string;
+    statusRunning: string;
+    statusDone: string;
+    statusStatic: string;
+    stepLabel: string;
+    replay: string;
+    replaying: string;
+    staticNote: string;
+    trace: {
+      prompt: string;
+      plan: string;
+      planDetail: string;
+      tools: { name: string; arg: string; result: string }[];
+      answer: string;
+      citations: string[];
+    };
+    loop: {
+      kicker: string;
+      title: string;
+      intro: string;
+      footnote: string;
+      stages: { label: string; title: string; body: string; signal: string }[];
+    };
+    systems: {
+      kicker: string;
+      title: string;
+      intro: string;
+      allProjects: string;
+    };
+    stack: {
+      kicker: string;
+      title: string;
+      intro: string;
+      note: string;
+    };
+    contact: {
+      kicker: string;
+      title: string;
+      intro: string;
+      availability: string;
+    };
+  };
   projects: {
     kicker: string;
     title: string;
@@ -181,6 +244,118 @@ const en: UiCopy = {
       "Streaming responses with Markdown and code",
       "Conversation history kept on your device",
     ],
+  },
+  story: {
+    chapterSky: "01 · Sky",
+    chapterGrove: "02 · Grove",
+    chapterRoots: "03 · Roots",
+    chapterCanopy: "04 · Canopy",
+    chapterClearing: "05 · Clearing",
+    chapterHorizon: "06 · Horizon",
+    growthLead: "Every system starts",
+    growthAccent: "as a single seed.",
+    growthTail: "Then it grows.",
+    scrollHint: "Scroll to enter the grove",
+    workNote:
+      "Six projects. Each one a branch of the same practice: build the whole loop, keep it running.",
+    rootsNote: "Between model behaviour and product.",
+    canopyNote: "The tools that hold the canopy up.",
+    clearingNote: "A portfolio you can question.",
+    horizonTitle: "Let's grow something useful.",
+    horizonBody:
+      "I'm open to AI engineering work, collaborations, and projects where the problem is specific. Email is the fastest route.",
+    fieldNote: "Field note",
+  },
+  console: {
+    panelTitle: "AURA — agent run",
+    panelFile: "aura/agent_run.log",
+    statusRunning: "running",
+    statusDone: "idle",
+    statusStatic: "static",
+    stepLabel: "step",
+    replay: "Replay run",
+    replaying: "Replaying",
+    staticNote: "trace shown as a static summary",
+    trace: {
+      prompt: "What is AURA, and how does it remember things?",
+      plan: "Decompose into 3 steps",
+      planDetail: "plan → retrieve → synthesize",
+      tools: [
+        {
+          name: "web_search",
+          arg: 'query="AURA langgraph agent"',
+          result: "12 results · 2.1s",
+        },
+        {
+          name: "read_document",
+          arg: "notes/aura.md",
+          result: "3,182 tokens · 6 chunks",
+        },
+        {
+          name: "sql_query",
+          arg: "memory.sqlite",
+          result: "12 rows · previous session",
+        },
+      ],
+      answer:
+        "AURA is a LangGraph agent running inside a PyQt5 desktop window. Chat history is checkpointed to SQLite, and local documents are embedded with fastembed so the agent can retrieve passages before it answers.",
+      citations: ["notes/aura.md", "memory.sqlite"],
+    },
+    loop: {
+      kicker: "How the loop runs",
+      title: "Four steps, every single time.",
+      intro:
+        "AURA is not a prompt with a personality. It is a state machine that decides, looks things up, calls tools, and writes an answer it can point at.",
+      footnote:
+        "The same four steps run for every question. That is the part worth getting right.",
+      stages: [
+        {
+          label: "plan",
+          title: "Decompose instead of improvising",
+          body: "LangGraph routes each turn through a typed state object, so a request becomes explicit steps instead of one long prompt chain.",
+          signal: "state.schema → steps[]",
+        },
+        {
+          label: "retrieve",
+          title: "Ground before answering",
+          body: "Local documents are chunked and embedded with fastembed. The top matching passages are pulled into context before the model writes a word.",
+          signal: "fastembed · top-k = 6",
+        },
+        {
+          label: "act",
+          title: "Call tools through a schema",
+          body: "Tools are invoked with typed arguments. Results return to the graph as tool messages, and the loop runs again if the model needs more.",
+          signal: "15 tools · typed arguments",
+        },
+        {
+          label: "synthesize",
+          title: "Answer, cite, checkpoint",
+          body: "The final answer is written and cited. Chat state is checkpointed to SQLite, so the next session resumes instead of restarting.",
+          signal: "sqlite · checkpoint",
+        },
+      ],
+    },
+    systems: {
+      kicker: "Systems",
+      title: "Things that run, not things that demo.",
+      intro:
+        "Two of these run on my machine every day. The rest are focused tools built to test one specific idea.",
+      allProjects: "All projects",
+    },
+    stack: {
+      kicker: "Toolchain",
+      title: "What I reach for.",
+      intro:
+        "Python for the systems, TypeScript where the interface has to be fast, and the unglamorous infrastructure that keeps an agent honest.",
+      note: "Tooling is a means. The measurable part is retrieval quality and evaluation.",
+    },
+    contact: {
+      kicker: "Contact",
+      title: "Let's build something that keeps running.",
+      intro:
+        "I take AI engineering work and collaborations where the problem is specific. Email is the fastest route.",
+      availability: "Available for work",
+    },
   },
   projects: {
     kicker: "Projects",
@@ -349,6 +524,116 @@ const zh: UiCopy = {
       "流式输出，支持 Markdown 与代码",
       "对话记录保存在你的设备上",
     ],
+  },
+  story: {
+    chapterSky: "01 · 天空",
+    chapterGrove: "02 · 树林",
+    chapterRoots: "03 · 根系",
+    chapterCanopy: "04 · 树冠",
+    chapterClearing: "05 · 林间空地",
+    chapterHorizon: "06 · 地平线",
+    growthLead: "每个系统都始于",
+    growthAccent: "一颗种子。",
+    growthTail: "然后生长。",
+    scrollHint: "向下滚动，进入树林",
+    workNote: "六个项目，都是同一种实践的分支：构建完整闭环，并让它持续运行。",
+    rootsNote: "介于模型行为与产品之间。",
+    canopyNote: "撑起树冠的工具。",
+    clearingNote: "一个可以被追问的作品集。",
+    horizonTitle: "一起种下有用的东西。",
+    horizonBody:
+      "我接受 AI 工程合作、开源协作，以及问题定义清晰的实验。邮件是最快的联系方式。",
+    fieldNote: "现场笔记",
+  },
+  console: {
+    panelTitle: "AURA — 智能体运行",
+    panelFile: "aura/agent_run.log",
+    statusRunning: "运行中",
+    statusDone: "空闲",
+    statusStatic: "静态",
+    stepLabel: "步骤",
+    replay: "重新运行",
+    replaying: "重跑中",
+    staticNote: "以静态摘要显示执行轨迹",
+    trace: {
+      prompt: "AURA 是什么？它是怎么记住东西的？",
+      plan: "拆解为 3 个步骤",
+      planDetail: "规划 → 检索 → 生成",
+      tools: [
+        {
+          name: "web_search",
+          arg: 'query="AURA langgraph agent"',
+          result: "12 条结果 · 2.1s",
+        },
+        {
+          name: "read_document",
+          arg: "notes/aura.md",
+          result: "3,182 tokens · 6 个分块",
+        },
+        {
+          name: "sql_query",
+          arg: "memory.sqlite",
+          result: "12 行 · 上一轮会话",
+        },
+      ],
+      answer:
+        "AURA 是一个运行在 PyQt5 桌面窗口里的 LangGraph 智能体。对话历史会 checkpoint 进 SQLite，本地文档用 fastembed 做成向量索引，智能体先检索出相关段落再作答。",
+      citations: ["notes/aura.md", "memory.sqlite"],
+    },
+    loop: {
+      kicker: "循环如何运行",
+      title: "每次都是同样的四步。",
+      intro:
+        "AURA 不是一段带人格的提示词，而是一个状态机：它做判断、查资料、调用工具，然后写下一个能指得出出处的答案。",
+      footnote: "每一个问题都走这四步。这才是值得做对的部分。",
+      stages: [
+        {
+          label: "plan",
+          title: "先拆解，而不是临场发挥",
+          body: "LangGraph 用带类型的状态对象路由每一轮对话，把一个请求变成明确的步骤，而不是一条很长的提示词链。",
+          signal: "state.schema → steps[]",
+        },
+        {
+          label: "retrieve",
+          title: "先落地，再作答",
+          body: "本地文档会被切块并用 fastembed 做成向量索引，最相关的几段会先进入上下文，模型才开始写。",
+          signal: "fastembed · top-k = 6",
+        },
+        {
+          label: "act",
+          title: "用明确的 schema 调用工具",
+          body: "工具通过带类型的参数调用，结果作为 tool message 回到图里；如果模型还需要信息，循环会再跑一轮。",
+          signal: "15 个工具 · 带类型参数",
+        },
+        {
+          label: "synthesize",
+          title: "作答、标注出处、写入记忆",
+          body: "最终答案会写出来并附上出处。对话状态 checkpoint 到 SQLite，下一轮会话是继续，而不是重来。",
+          signal: "sqlite · checkpoint",
+        },
+      ],
+    },
+    systems: {
+      kicker: "系统",
+      title: "能一直跑下去的东西。",
+      intro:
+        "其中两个每天都在我的机器上运行。其余是为了验证某一个具体想法而做的小工具。",
+      allProjects: "全部项目",
+    },
+    stack: {
+      kicker: "工具链",
+      title: "我实际在用的。",
+      intro:
+        "系统用 Python，界面需要快的时候用 TypeScript，再加上那些让智能体保持诚实的、不显眼的基础设施。",
+      note: "工具只是手段。能被衡量的是检索质量和评测结果。",
+    },
+    contact: {
+      kicker: "联系",
+      title: "一起做点能一直跑下去的东西。",
+      intro:
+        "我接受 AI 工程合作，以及问题定义清晰的工作。邮件是最快的联系方式。",
+      availability: "目前可接工作",
+    },
   },
   projects: {
     kicker: "项目",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChatWorkspace } from "@/components/chat/chat-workspace";
+import { WorldCanvas } from "@/components/immersive/world-canvas";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
@@ -13,7 +14,12 @@ export default function AskPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <WorldCanvas mode="ambient" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[1] bg-[color-mix(in_srgb,var(--paper)_84%,transparent)]"
+      />
+      <main id="main" tabIndex={-1} className="relative z-10 outline-none">
         <ChatWorkspace />
       </main>
     </>

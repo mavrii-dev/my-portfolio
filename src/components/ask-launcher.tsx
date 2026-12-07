@@ -28,7 +28,7 @@ export function AskLauncher() {
     <Link
       href="/ask"
       aria-label={ui.nav.ask}
-      className={`fixed bottom-5 right-5 z-50 inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-card/90 px-3.5 text-sm font-medium text-ink shadow-lg shadow-black/20 backdrop-blur-md transition-[opacity,transform] duration-300 hover:-translate-y-0.5 sm:bottom-6 sm:right-6 ${
+      className={`fixed bottom-5 right-5 z-50 inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-card/90 px-3.5 text-sm font-medium text-ink shadow-lg shadow-black/20 backdrop-blur-md transition-[opacity,transform] duration-300 motion-lift sm:bottom-6 sm:right-6 ${
         visible
           ? "pointer-events-auto opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"

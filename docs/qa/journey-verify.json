@@ -1,0 +1,324 @@
+[
+ {
+  "name": "60-desktop",
+  "height": 8459,
+  "rows": [
+   {
+    "y": 0,
+    "chapter": "sky",
+    "sec": "ch-sky",
+    "cam": [
+     0,
+     27,
+     62
+    ],
+    "growth": 0.42,
+    "dusk": 0,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 585,
+    "chapter": "sky",
+    "sec": "ch-growth",
+    "cam": [
+     0,
+     27,
+     62
+    ],
+    "growth": 0.447,
+    "dusk": 0,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 2400,
+    "chapter": "grove",
+    "sec": "ch-grove",
+    "cam": [
+     0.22,
+     22.69,
+     55.07
+    ],
+    "growth": 0.796,
+    "dusk": 0.015,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 4500,
+    "chapter": "roots",
+    "sec": "ch-roots",
+    "cam": [
+     0.26,
+     2.95,
+     21.34
+    ],
+    "growth": 0.998,
+    "dusk": 0.116,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 5400,
+    "chapter": "canopy",
+    "sec": "ch-canopy",
+    "cam": [
+     -2,
+     2.16,
+     11.85
+    ],
+    "growth": 1,
+    "dusk": 0.265,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 5996,
+    "chapter": "clearing",
+    "sec": "ch-clearing",
+    "cam": [
+     -1.56,
+     4.27,
+     5.46
+    ],
+    "growth": 1,
+    "dusk": 0.429,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 6893,
+    "chapter": "horizon",
+    "sec": "ch-horizon",
+    "cam": [
+     -0.27,
+     6.37,
+     -15.77
+    ],
+    "growth": 1,
+    "dusk": 0.751,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 7558,
+    "chapter": "horizon",
+    "sec": "none",
+    "cam": [
+     -0.02,
+     12.55,
+     -29.02
+    ],
+    "growth": 1,
+    "dusk": 0.983,
+    "dpr": 1,
+    "overflow": false
+   }
+  ]
+ },
+ {
+  "name": "61-mobile",
+  "height": 12047,
+  "rows": [
+   {
+    "y": 0,
+    "chapter": "sky",
+    "sec": "ch-sky",
+    "cam": [
+     0,
+     27,
+     62
+    ],
+    "growth": 0.42,
+    "dusk": 0,
+    "dpr": 1.35,
+    "overflow": false
+   },
+   {
+    "y": 1044,
+    "chapter": "sky",
+    "sec": "ch-growth",
+    "cam": [
+     0,
+     27,
+     62
+    ],
+    "growth": 0.486,
+    "dusk": 0,
+    "dpr": 1.35,
+    "overflow": false
+   },
+   {
+    "y": 2683,
+    "chapter": "grove",
+    "sec": "ch-grove",
+    "cam": [
+     0.54,
+     16.47,
+     45.04
+    ],
+    "growth": 0.873,
+    "dusk": 0.036,
+    "dpr": 1,
+    "overflow": false
+   },
+   {
+    "y": 6266,
+    "chapter": "roots",
+    "sec": "ch-roots",
+    "cam": [
+     -0.67,
+     2.26,
+     18.28
+    ],
+    "growth": 1,
+    "dusk": 0.153,
+    "dpr": 0.55,
+    "overflow": false
+   },
+   {
+    "y": 7627,
+    "chapter": "canopy",
+    "sec": "ch-canopy",
+    "cam": [
+     -2.06,
+     2.62,
+     10.02
+    ],
+    "growth": 1,
+    "dusk": 0.309,
+    "dpr": 0.55,
+    "overflow": false
+   },
+   {
+    "y": 8667,
+    "chapter": "clearing",
+    "sec": "ch-clearing",
+    "cam": [
+     -1,
+     4.73,
+     -2.05
+    ],
+    "growth": 1,
+    "dusk": 0.554,
+    "dpr": 0.55,
+    "overflow": false
+   },
+   {
+    "y": 9706,
+    "chapter": "horizon",
+    "sec": "ch-horizon",
+    "cam": [
+     0,
+     7.21,
+     -20.77
+    ],
+    "growth": 1,
+    "dusk": 0.829,
+    "dpr": 0.55,
+    "overflow": false
+   },
+   {
+    "y": 10471,
+    "chapter": "horizon",
+    "sec": "none",
+    "cam": [
+     0,
+     12.97,
+     -29.95
+    ],
+    "growth": 1,
+    "dusk": 0.999,
+    "dpr": 0.4,
+    "overflow": false
+   }
+  ]
+ },
+ {
+  "name": "62-reduced",
+  "height": 8459,
+  "rows": [
+   {
+    "y": 0,
+    "chapter": "sky",
+    "sec": "ch-sky",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   },
+   {
+    "y": 600,
+    "chapter": "sky",
+    "sec": "ch-growth",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   },
+   {
+    "y": 2400,
+    "chapter": "grove",
+    "sec": "ch-grove",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   },
+   {
+    "y": 4500,
+    "chapter": "roots",
+    "sec": "ch-roots",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   },
+   {
+    "y": 5400,
+    "chapter": "canopy",
+    "sec": "ch-canopy",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   },
+   {
+    "y": 6000,
+    "chapter": "clearing",
+    "sec": "ch-clearing",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   },
+   {
+    "y": 6900,
+    "chapter": "horizon",
+    "sec": "ch-horizon",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   },
+   {
+    "y": 7559,
+    "chapter": "horizon",
+    "sec": "none",
+    "cam": null,
+    "growth": null,
+    "dusk": null,
+    "dpr": null,
+    "overflow": false
+   }
+  ]
+ }
+]

@@ -4,65 +4,106 @@
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-card: var(--card);
   --color-raise: var(--raise);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-geist-sans);
+  --color-ok: var(--ok);
+  --color-info: var(--info);
+  --color-cream: var(--cream);
+  --color-sun: var(--sun);
+
+  --color-terminal: var(--term-bg);
+  --color-terminal-2: var(--term-bg-2);
+  --color-terminal-3: var(--term-bg-3);
+  --color-term-line: var(--term-line);
+  --color-term-text: var(--term-text);
+  --color-term-muted: var(--term-muted);
+  --color-term-dim: var(--term-dim);
+  --color-term-accent: var(--term-accent);
+  --color-term-ok: var(--term-ok);
+  --color-term-info: var(--term-info);
+
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
+
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
   color-scheme: light;
-  --paper: #f6f6f6;
-  --ink: #121212;
-  --muted: #646464;
-  --line: #e4e4e4;
+
+  --paper: #f7f6f3;
+  --paper-2: #efede7;
+  --ink: #16181d;
+  --muted: #5b6170;
+  --line: rgba(22, 24, 29, 0.12);
+  --line-strong: rgba(22, 24, 29, 0.24);
   --card: #ffffff;
-  --raise: #efefef;
-  --accent: #4066bf;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(64, 102, 191, 0.08);
-  --hero-from: #000000;
-  --hero-to: #666666;
-  --selection: rgba(64, 102, 191, 0.16);
-  --code-surface: #0d0f13;
-  --code-line: #23262d;
-  --code-text: #e6e8ec;
-  --code-keyword: #8ab4ff;
-  --code-string: #9ae6b4;
-  --code-comment: #6b7280;
-  --code-function: #f0c987;
-  --code-number: #f2a3a3;
+  --raise: #f1efe9;
+  --accent: #cf5f24;
+  --accent-ink: #fff8f0;
+  --accent-soft: rgba(207, 95, 36, 0.1);
+  --ok: #1c8a62;
+  --info: #2f6fd0;
+
+  /* Terminal surface — always dark, in both themes. */
+  --term-bg: #0b0e13;
+  --term-bg-2: #11151c;
+  --term-bg-3: #161b23;
+  --term-line: rgba(226, 232, 240, 0.11);
+  --term-line-strong: rgba(226, 232, 240, 0.2);
+  --term-text: #e4e8ef;
+  --term-muted: #838d9e;
+  --term-dim: #525b6b;
+  --term-accent: #ff9d4d;
+  --term-ok: #5fd6a4;
+  --term-info: #6fa8ff;
+
+  --selection: rgba(207, 95, 36, 0.2);
+  --cream: #f7f0df;
+  --sun: #ffd27a;
+  --leaf: #6fcb9f;
+  --hero-ink: #16241c;
+  --code-surface: #0b0e13;
+  --code-line: #1c222c;
+  --code-text: #e4e8ef;
+  --code-keyword: #6fa8ff;
+  --code-string: #5fd6a4;
+  --code-comment: #6b7686;
+  --code-function: #ffb877;
+  --code-number: #ff9db0;
+
+  --shadow-panel: 0 30px 80px -50px rgba(10, 14, 20, 0.55);
 }
 
 .dark {
   color-scheme: dark;
-  --paper: #181818;
-  --ink: #f2f2f2;
-  --muted: #9b9b9b;
-  --line: #313131;
-  --card: #1f1f1f;
-  --raise: #272727;
-  --accent: #7a95d6;
-  --accent-ink: #101318;
-  --accent-soft: rgba(122, 149, 214, 0.12);
-  --hero-from: #ffffff;
-  --hero-to: #9b9b9b;
-  --selection: rgba(122, 149, 214, 0.28);
-  --code-surface: #0b0d11;
-  --code-line: #20242c;
-  --code-text: #e6e8ec;
-  --code-keyword: #8ab4ff;
-  --code-string: #9ae6b4;
-  --code-comment: #6b7280;
-  --code-function: #f0c987;
-  --code-number: #f2a3a3;
+
+  --paper: #0a0c10;
+  --paper-2: #0e1116;
+  --ink: #eef1f6;
+  --muted: #99a2b2;
+  --line: rgba(238, 241, 246, 0.12);
+  --line-strong: rgba(238, 241, 246, 0.24);
+  --card: #11151b;
+  --raise: #181d25;
+  --accent: #ff9d4d;
+  --accent-ink: #1b1206;
+  --accent-soft: rgba(255, 157, 77, 0.14);
+  --ok: #4cc793;
+  --info: #6fa8ff;
+
+  --selection: rgba(255, 157, 77, 0.24);
+  --shadow-panel: 0 30px 90px -50px rgba(0, 0, 0, 0.9);
 }
 
 * {
@@ -79,10 +120,27 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 ::selection {
@@ -105,7 +163,7 @@ body {
     background: var(--paper);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--line);
+    background: var(--line-strong);
     border: 3px solid var(--paper);
     border-radius: 999px;
   }
@@ -114,9 +172,11 @@ body {
   }
 }
 
+/* ——— Layout ——— */
+
 .container-x {
   width: 100%;
-  max-width: 1216px;
+  max-width: 1240px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -146,6 +206,8 @@ body {
   }
 }
 
+/* ——— Type ——— */
+
 .label {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.75rem;
@@ -161,6 +223,27 @@ body {
 
 .text-pretty {
   text-wrap: pretty;
+}
+
+.display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  font-variation-settings: "SOFT" 30, "WONK" 1;
+}
+
+.eyebrow {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 .link-underline {
@@ -189,8 +272,8 @@ body {
 .text-gradient {
   background-image: linear-gradient(
     to right,
-    var(--hero-from),
-    var(--hero-to)
+    var(--hero-from, var(--ink)),
+    var(--hero-to, var(--muted))
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -202,54 +285,541 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.3;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
   mix-blend-mode: soft-light;
 }
 
-.orbit-spin-slow {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: orbit-spin 90s linear infinite;
+/* ——— Surfaces ——— */
+
+.panel {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-panel);
 }
 
-.orbit-spin-rev {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: orbit-spin 70s linear infinite reverse;
+.panel-organic {
+  border-radius: 1.25rem;
 }
 
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
+.panel-organic-alt {
+  border-radius: 1.25rem;
+}
+
+.panel-organic-soft {
+  border-radius: 1.5rem;
+}
+
+/* Instrument grid — static, never animated. */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.grid-lines-dark {
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ——— Terminal surface ——— */
+
+.terminal {
+  background: var(--term-bg);
+  color: var(--term-text);
+  border: 1px solid var(--term-line);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -60px rgba(0, 0, 0, 0.9);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--term-bg-2);
+  border-bottom: 1px solid var(--term-line);
+}
+
+.terminal-body {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+/* ——— Trace rows ———
+   The hide is instant and the reveal is animated. That ordering is deliberate:
+   the server renders the complete trace, so when the client resets to step 0
+   the rows must disappear WITHOUT a rewind fade, and when a step lands it
+   must arrive WITH motion. Putting the transition on the visible state gives
+   exactly that — CSS starts a transition from the after-change style. */
+
+[data-step-row][data-pending="true"] {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: none;
+}
+
+[data-step-row]:not([data-pending="true"]) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 240ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-step-row] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
-.pulse-dot {
-  position: relative;
+.caret {
+  display: inline-block;
+  width: 0.5ch;
+  height: 1em;
+  vertical-align: -0.12em;
+  background: var(--term-accent);
+  animation: caret-blink 1.05s steps(2, start) infinite;
 }
 
-.pulse-dot::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 999px;
-  background: currentColor;
-  opacity: 0.18;
-  animation: pulse-ring 2.6s ease-out infinite;
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.7);
-    opacity: 0.28;
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
   }
-  70%,
+  50%,
   100% {
-    transform: scale(1.9);
     opacity: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+/* ——— Section reveal ——— */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 14px));
+  transition:
+    opacity 420ms var(--ease-out-expo),
+    transform 420ms var(--ease-out-expo);
+}
+
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ——— Trace rail + citations ——— */
+
+.trace-connector {
+  transform-origin: top;
+}
+
+.trace-connector[data-on="false"] {
+  transform: scaleY(0);
+  transition: none;
+}
+
+.trace-connector[data-on="true"] {
+  transform: scaleY(1);
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.trace-cite[data-on="false"] {
+  opacity: 0;
+  transform: translateY(3px);
+  transition: none;
+}
+
+.trace-cite[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 220ms var(--ease-out-expo),
+    transform 220ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-connector,
+  .trace-cite {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ——— Pointer gating ———
+   Hover-only movement belongs to fine pointers. On touch the elements stay
+   still, so a tap never leaves a scaled card behind. */
+
+.motion-lift {
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .group:hover .hover-lift {
+    transform: scale(1.03);
+  }
+
+  .group:hover .hover-lift-lg {
+    transform: scale(1.02);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .motion-lift:hover {
+    transform: none;
+  }
+
+  .btn-ink:hover,
+  .btn-outline:hover {
+    transform: none;
+  }
+}
+
+/* ——— The world ——— */
+
+.world-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #1b5fa8 0%,
+    #6fb0e2 42%,
+    #dcecf7 76%,
+    #eaf1ee 100%
+  );
+}
+
+.world-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-out-expo);
+}
+
+.world-canvas canvas.is-ready {
+  opacity: 1;
+}
+
+.story-root {
+  position: relative;
+  isolation: isolate;
+}
+
+.story-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Panels floating over the world */
+
+.glass-panel {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--card) 88%, transparent),
+    color-mix(in srgb, var(--card) 74%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 44px 100px -60px rgba(6, 26, 18, 0.78);
+}
+
+.glass-dark {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, #06130e 90%, transparent),
+    color-mix(in srgb, #06130e 78%, transparent)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 50px 110px -60px rgba(0, 0, 0, 0.88);
+}
+
+/* Hero type sits on the sky, so it needs a halo rather than a plate. */
+
+.on-sky {
+  text-shadow:
+    0 2px 30px rgba(255, 255, 255, 0.55),
+    0 1px 4px rgba(255, 255, 255, 0.45);
+}
+
+/* Light type over a dark scene needs a dark halo, not a light one. */
+.on-night {
+  text-shadow:
+    0 2px 30px rgba(4, 16, 12, 0.6),
+    0 1px 4px rgba(4, 16, 12, 0.5);
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.4vw, 4.4rem);
+}
+
+.growth-section {
+  min-height: 200svh;
+}
+
+.growth-sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition:
+    color 0.25s var(--ease-out-expo),
+    transform 0.25s var(--ease-out-expo);
+}
+
+.story-link:hover {
+  transform: translateY(-1px);
+}
+
+/* Hero controls keep a fixed light-on-sky treatment in both site themes. */
+
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  background: #16241c;
+  color: #f7f0df;
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    opacity 200ms var(--ease-out-expo);
+}
+
+.btn-hero:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.btn-hero-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(22, 36, 28, 0.32);
+  background: rgba(255, 255, 255, 0.6);
+  color: #16241c;
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    background-color 200ms var(--ease-out-expo);
+}
+
+.btn-hero-outline:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.text-cream-90 { color: color-mix(in srgb, var(--cream) 90%, transparent); }
+.text-cream-80 { color: color-mix(in srgb, var(--cream) 80%, transparent); }
+.text-cream-70 { color: color-mix(in srgb, var(--cream) 70%, transparent); }
+.text-cream-65 { color: color-mix(in srgb, var(--cream) 65%, transparent); }
+.text-cream-45 { color: color-mix(in srgb, var(--cream) 45%, transparent); }
+.border-cream-15 { border-color: color-mix(in srgb, var(--cream) 15%, transparent); }
+.border-cream-20 { border-color: color-mix(in srgb, var(--cream) 20%, transparent); }
+.bg-cream-10 { background-color: color-mix(in srgb, var(--cream) 10%, transparent); }
+
+/* The last chapter happens at dusk, so its type is light on a dark scene.
+   The scope keeps every nested token from the light theme in step. */
+.on-dusk {
+  color: var(--cream);
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.on-dusk .text-muted { color: color-mix(in srgb, var(--cream) 78%, transparent); }
+.on-dusk .border-line { border-color: color-mix(in srgb, var(--cream) 26%, transparent); }
+.on-dusk .bg-raise { background-color: color-mix(in srgb, var(--cream) 14%, transparent); }
+.on-dusk a:hover { color: var(--sun); }
+.on-dusk .link-underline:hover { color: var(--sun); }
+
+.btn-sun {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  background: var(--sun);
+  color: #16241c;
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    opacity 200ms var(--ease-out-expo);
+}
+
+.btn-sun:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(280%);
+    opacity: 0;
+  }
+}
+
+/* ——— Buttons ——— */
+
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    opacity 200ms var(--ease-out-expo),
+    background-color 200ms var(--ease-out-expo);
+}
+
+.btn-ink:hover {
+  transform: translateY(-1px);
+  opacity: 0.88;
+}
+
+.btn-ink:active {
+  transform: scale(0.985);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition:
+    transform 200ms var(--ease-out-expo),
+    background-color 200ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo);
+}
+
+.btn-outline:hover {
+  transform: translateY(-1px);
+  background: var(--raise);
+}
+
+.btn-outline:active {
+  transform: scale(0.985);
+}
+
+.btn-term {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--term-line-strong);
+  background: var(--term-bg-3);
+  color: var(--term-text);
+  padding: 0.4rem 0.7rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo);
+}
+
+.btn-term:hover {
+  background: color-mix(in srgb, var(--term-accent) 16%, var(--term-bg-3));
+  border-color: color-mix(in srgb, var(--term-accent) 45%, transparent);
+  color: var(--term-accent);
+}
+
+.btn-term:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-ink,
+  .btn-outline,
+  .btn-term {
+    transition: none;
+  }
+  .btn-ink:hover,
+  .btn-outline:hover {
+    transform: none;
+  }
+}
+
+/* ——— Chat ——— */
 
 .chat-markdown {
   font-size: 0.9rem;
@@ -311,11 +881,9 @@ body {
 .chat-markdown h1 {
   font-size: 1.15em;
 }
-
 .chat-markdown h2 {
   font-size: 1.08em;
 }
-
 .chat-markdown h3 {
   font-size: 1em;
 }
@@ -405,23 +973,18 @@ body {
 .code-token-keyword {
   color: var(--code-keyword);
 }
-
 .code-token-string {
   color: var(--code-string);
 }
-
 .code-token-comment {
   color: var(--code-comment);
 }
-
 .code-token-function {
   color: var(--code-function);
 }
-
 .code-token-number {
   color: var(--code-number);
 }
-
 .code-token-punct {
   color: color-mix(in srgb, var(--code-text) 55%, transparent);
 }
@@ -440,6 +1003,11 @@ body {
 .animate-fade-up {
   animation: fade-up 0.55s var(--ease-out-expo) both;
 }
+
+/* ——— Reduced motion ———
+   Safety net only. The motion system branches on the preference in JavaScript
+   BEFORE scheduling any work, so nothing expensive is initialized and then
+   frozen. This block covers residual CSS-only decoration. */
 
 @media (prefers-reduced-motion: reduce) {
   html {

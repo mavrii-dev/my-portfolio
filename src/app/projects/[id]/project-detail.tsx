@@ -31,7 +31,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   };
 
   return (
-    <SiteFrame>
+    <SiteFrame canvas="ambient">
       <article>
         <div className="container-x pt-8">
           <Link
@@ -55,7 +55,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               <StatusBadge status={copy.status} />
             </div>
 
-            <h1 className="mt-5 text-balance text-4xl font-medium leading-none tracking-tighter sm:text-5xl lg:text-6xl">
+            <h1 className="display mt-5 text-balance text-[clamp(2.1rem,4.4vw,3.5rem)]">
               {project.name}
             </h1>
             <p className="mt-3 text-pretty text-base leading-relaxed text-muted sm:text-lg">
@@ -67,7 +67,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 href={project.repo}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="group inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-[opacity,transform] duration-300 hover:opacity-85 active:scale-[0.98]"
+                className="btn-ink"
               >
                 <GitHubIcon className="size-3.5" aria-hidden="true" />
                 {ui.common.repository}
@@ -81,7 +81,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   href={project.demo}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-raise active:scale-[0.98]"
+                  className="btn-outline"
                 >
                   {ui.common.liveDemo}
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <Reveal delay={0.05}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-raise/30">
               <div
-                className="pointer-events-none absolute inset-0 grain"
+                className="grid-lines-dark pointer-events-none absolute inset-0 opacity-80"
                 aria-hidden="true"
               />
               <ProjectVisual

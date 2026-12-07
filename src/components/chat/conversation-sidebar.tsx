@@ -107,7 +107,7 @@ export function ConversationSidebar({
         ) : null}
       </div>
 
-      <div className="flex-1 overflow-y-auto px-2 pb-3">
+      <div className="flex-1 overflow-y-auto px-2 pb-3" data-lenis-prevent>
         {conversations.length === 0 ? (
           <p className="px-2 py-6 text-sm leading-relaxed text-muted">
             {ui.ask.noHistory}

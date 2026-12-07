@@ -13,19 +13,25 @@ export function LogoMark({ className }: { className?: string }) {
         y="1.25"
         width="29.5"
         height="29.5"
-        rx="8"
+        rx="9"
         stroke="currentColor"
-        strokeOpacity="0.24"
+        strokeOpacity="0.2"
         strokeWidth="1.5"
       />
       <path
-        d="M9 22V10.4l7 7.2 7-7.2V22"
+        d="M16 26V14.5"
         stroke="currentColor"
         strokeWidth="1.9"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
-      <circle cx="24" cy="8" r="2" fill="var(--accent)" />
+      <path
+        d="M16 18.5C16 12.7 11.4 8.6 5.2 8.6c0 5.8 4.6 9.9 10.8 9.9Z"
+        fill="currentColor"
+      />
+      <path
+        d="M16 22.4c0-5 3.9-8.5 9.4-8.5 0 5-3.9 8.5-9.4 8.5Z"
+        fill="var(--accent)"
+      />
     </svg>
   );
 }
@@ -34,7 +40,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className="size-7" />
-      <span className="text-lg font-semibold tracking-tight">
+      <span className="font-display text-xl font-semibold tracking-tight">
         mavrii<span className="text-accent">.</span>
       </span>
     </span>
